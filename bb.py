@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""bb.py TASK [ARG...] [-d DIR]: runs a task, in DIR if given. `bb.py` alone lists them.
+"""bb.py TASK [DIR]: runs a task, on the mod in DIR if given. `bb.py` alone lists them.
+
+A task with arguments of its own takes the mod's dir by -d DIR, anywhere in the line.
 
 Tasks are functions. The common ones are in tools/, each tasks.py from here down to the current dir
 adds its own or redefines them. There `import base` is the level above: base.check() is its check.
@@ -36,6 +38,11 @@ def load(cwd):
     mod.SOURCES = [d for d in mod.SOURCES if d not in mod.EXCLUDE]
 
 
+def has_args(name):
+    task = getattr(importlib.import_module("base"), name.replace("-", "_"), None)
+    return bool(task and inspect.signature(task).parameters)
+
+
 def main(name=None, *args):
     load(Path.cwd())
     task = mod.tasks.get((name or "").replace("-", "_"))
@@ -59,4 +66,6 @@ if __name__ == "__main__":
             sys.exit("bb.py TASK -d DIR: no such dir")
         os.chdir(args[i + 1])
         del args[i:i + 2]
+    elif len(args) == 2 and os.path.isdir(args[1]) and not has_args(args[0]):
+        os.chdir(args.pop())
     main(*args)

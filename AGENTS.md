@@ -28,8 +28,8 @@ rule there when they ask to remember one.
 
 ## Commands
 
-`bb.py` in the workshop's root runs them, without arguments it lists them. Name the mod's dir with
-`-d`: `python3 bb.py check -d mods/my_mod`. Without it the current dir is the mod.
+`bb.py` in the workshop's root runs them, without arguments it lists them. Name the mod's dir
+after the task: `python3 bb.py check mods/my_mod`. Without it the current dir is the mod.
 
 - `check` compiles every `.nut`, runs `test.nut` and the mod's own checks, looks for 16-bit PNGs,
   which the game can't show.
