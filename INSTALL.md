@@ -1,7 +1,7 @@
 # Setting up the workshop
 
 This is for the agent. Do what the user asked for, ask only what you can't find out yourself. Tell
-them before downloading anything big, and about the last part of `README.md`, "Before you start".
+them before downloading anything big.
 
 ## 1. The folder
 
