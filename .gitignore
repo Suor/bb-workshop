@@ -10,6 +10,7 @@
 !/bb.py
 !/hook.py
 !/tools/
+!/docs/
 !/.agents/
 !/.claude/
 /.claude/*

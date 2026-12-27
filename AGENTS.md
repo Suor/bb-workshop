@@ -44,26 +44,8 @@ dir it is run from: `cd mods/my_mod && python3 ../../bb.py check`.
   compiles them back.
 - `brush` unpacks and packs sprite sheets.
 
-A mod needs no setup for these: its name, dirs to zip and tags are told by its folder. To say
-otherwise put any of these into its `tasks.py`, or as `NAME = value` into its `Makefile`:
-
-```python
-import base
-
-MOD_NAME = "bard"                 # mod_bard_1.2.0.zip, the folder's name by default
-TAG_NAME = "bard"                 # tags are bard-1.2.0, by default just 1.2.0
-SOURCES = ["bard", "gfx", "scripts", "ui"]
-
-
-def check():
-    """this mod's checks"""
-    base.check()
-    base.rosetta("bard/rosetta_ru.nut")
-```
-
-A function there is a command, or redefines one. `base` is the level above: a `tasks.py` in a parent
-dir, then `tools/`. A command useful to everybody goes to `tools/`, a personal one to `tasks.py` in
-the root, which isn't in git. Helpers: `base.run`, `base.squirrel`, `base.rosetta`, `mod.DIR`.
+A mod needs no setup for these. To change its name, tags or dirs to zip, or to add its own checks
+and commands, see `docs/tasks.md`.
 
 ### Investigating a crash
 

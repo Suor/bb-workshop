@@ -34,7 +34,7 @@ Then just ask, in this folder or in your mod's one:
 - `MAP.md` — what you have and where. The agent writes it.
 - `AGENTS.local.md` — your own rules, for any agent. Write them or tell the agent to.
 - `bb.py` — checks a mod, zips and installs it, unpacks the game and others' mods, reads the log.
-  Add your own commands in `tasks.py`.
+  Add your own commands in `tasks.py` ([how](docs/tasks.md)).
 - `mods/` — your mods, `3rdparty/` — those of others.
 
 Learnt something others would trip over too? Tell the agent to send it here as a pull request.
