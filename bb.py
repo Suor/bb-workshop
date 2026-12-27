@@ -34,7 +34,10 @@ def load(cwd):
         for name, value in vars(above).items():
             vars(level).setdefault(name, value)
     mod.tasks = {k: v for k, v in vars(level).items() if inspect.isfunction(v) and k[0] != "_"}
-    vars(mod).update({k: v for k, v in vars(level).items() if k in mod.DECLARED})
+    own = {k: v for k, v in vars(level).items() if k in mod.DECLARED}
+    vars(mod).update(own)
+    if {"SOURCES", "EXCLUDE"} <= mod.declared | set(own):
+        sys.exit(f"{mod.DIR} declares both SOURCES and EXCLUDE, leave one")
     mod.SOURCES = [d for d in mod.SOURCES if d not in mod.EXCLUDE]
 
 

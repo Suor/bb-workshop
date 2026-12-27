@@ -10,8 +10,8 @@ tasks = {}  # all tasks, redefined ones as redefined: tasks["check"]() is the mo
 
 
 def set_dir(dir):
-    global DIR, MOD_NAME, TAG_NAME, SOURCES, EXCLUDE, INCLUDES, ZIP_PREFIX, WITH_IGNORED
-    DIR = dir
+    global DIR, MOD_NAME, TAG_NAME, SOURCES, EXCLUDE, INCLUDES, ZIP_PREFIX, WITH_IGNORED, declared
+    DIR, declared = dir, set()
     is_mod = (dir / "scripts/!mods_preload").is_dir()
     MOD_NAME = dir.name.removeprefix("mod_") if is_mod else ""
     SOURCES = sorted(d.name for d in dir.iterdir() if d.is_dir() and d.name[0] not in "._"
@@ -21,6 +21,7 @@ def set_dir(dir):
     text = makefile.read_text(encoding="utf-8") if makefile.exists() else ""
     for name, value in re.findall(r"^([A-Z_]+)[ \t]*=[ \t]*(.*)$", text, re.M):
         if name in DECLARED:
+            declared.add(name)
             value = re.sub(r"\$\(wildcard ([^)]*)\)", r"\1", value).strip().strip("\"'")
             globals()[name] = value.split() if name in ("SOURCES", "EXCLUDE", "INCLUDES") else value
 
