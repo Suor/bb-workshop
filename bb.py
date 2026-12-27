@@ -33,6 +33,7 @@ def load(cwd):
             vars(level).setdefault(name, value)
     mod.tasks = {k: v for k, v in vars(level).items() if inspect.isfunction(v) and k[0] != "_"}
     vars(mod).update({k: v for k, v in vars(level).items() if k in mod.DECLARED})
+    mod.SOURCES = [d for d in mod.SOURCES if d not in mod.EXCLUDE]
 
 
 def main(name=None, *args):

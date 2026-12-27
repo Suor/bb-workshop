@@ -3,26 +3,26 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DECLARED = ("MOD_NAME", "TAG_NAME", "SOURCES", "INCLUDES", "ZIP_PREFIX", "WITH_IGNORED")
+DECLARED = ("MOD_NAME", "TAG_NAME", "SOURCES", "EXCLUDE", "INCLUDES", "ZIP_PREFIX", "WITH_IGNORED")
 NOT_SOURCES = {"tales", "tests", "docs", "unpacked", "unpacked_brushes", "work"}
 
 tasks = {}  # all tasks, redefined ones as redefined: tasks["check"]() is the mod's own check
 
 
 def set_dir(dir):
-    global DIR, MOD_NAME, TAG_NAME, SOURCES, INCLUDES, ZIP_PREFIX, WITH_IGNORED
+    global DIR, MOD_NAME, TAG_NAME, SOURCES, EXCLUDE, INCLUDES, ZIP_PREFIX, WITH_IGNORED
     DIR = dir
     is_mod = (dir / "scripts/!mods_preload").is_dir()
     MOD_NAME = dir.name.removeprefix("mod_") if is_mod else ""
     SOURCES = sorted(d.name for d in dir.iterdir() if d.is_dir() and d.name[0] not in "._"
                      and d.name not in NOT_SOURCES) if is_mod else []
-    TAG_NAME, INCLUDES, ZIP_PREFIX, WITH_IGNORED = "", [], "mod_", False
+    TAG_NAME, EXCLUDE, INCLUDES, ZIP_PREFIX, WITH_IGNORED = "", [], [], "mod_", False
     makefile = dir / "Makefile"
     text = makefile.read_text(encoding="utf-8") if makefile.exists() else ""
     for name, value in re.findall(r"^([A-Z_]+)[ \t]*=[ \t]*(.*)$", text, re.M):
         if name in DECLARED:
             value = re.sub(r"\$\(wildcard ([^)]*)\)", r"\1", value).strip().strip("\"'")
-            globals()[name] = value.split() if name in ("SOURCES", "INCLUDES") else value
+            globals()[name] = value.split() if name in ("SOURCES", "EXCLUDE", "INCLUDES") else value
 
 
 def zip_name():

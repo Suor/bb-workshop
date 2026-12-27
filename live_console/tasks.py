@@ -2,7 +2,7 @@ import json
 
 import config
 
-SOURCES = ["live_console", "scripts", "ui"]
+EXCLUDE = ["patches"]
 
 
 # Only an installed build knows the address, a release never does

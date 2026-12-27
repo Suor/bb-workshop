@@ -8,7 +8,7 @@ import base
 
 MOD_NAME = "bard"                 # mod_bard_1.2.0.zip, the folder's name by default
 TAG_NAME = "bard"                 # tags are bard-1.2.0, by default just 1.2.0
-SOURCES = ["bard", "gfx", "scripts", "ui"]
+EXCLUDE = ["sketches"]            # dirs to leave out of the zip
 
 
 def check():
@@ -16,6 +16,9 @@ def check():
     base.check()
     base.rosetta("bard/rosetta_ru.nut")
 ```
+
+All dirs go into the zip, save for `tales`, `tests`, `docs`, `unpacked*`, `work` and those starting
+with `.` or `_`. `SOURCES = ["bard", "scripts"]` lists the only ones to zip instead.
 
 A function there is a command, or redefines one. Its docstring is shown by `bb.py` without
 arguments, start it with a verb; a function without one isn't listed.
