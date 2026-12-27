@@ -1,4 +1,5 @@
 """Unpacking and decompiling the game and mods, with Adam's modkit."""
+import argparse
 import contextlib
 import os
 import re
@@ -72,17 +73,21 @@ def decompile_all(paths):
         sys.exit("\n".join(["FAILED to decompile:", *map(str, failed)]))
 
 
-def unpack(what="001", *args):
+def unpack(*args):
     """extract and decompile the game or a mod: unpack [001|014|ZIP|DIR] [TO] [--all] [--dry-run]
 
     001 is the game's scripts and ui, they go to base/data_001; a mod goes to 3rdparty/<its name>.
     Run again after a game update, it takes only what changed; the replaced goes to <TO>.old/.
     --all takes pictures and sounds too, once unpacked they are kept up to date without it.
     """
-    flags = {a for a in args if a.startswith("--")}
-    to = next((Path(a) for a in args if a not in flags), None)
-    if flags - {"--all", "--dry-run"}:
-        sys.exit(f"unpack: unknown {' '.join(flags)}")
+    ap = argparse.ArgumentParser("bb.py unpack")
+    ap.add_argument("what", nargs="?", default="001", help="001, 014, a zip or a dir")
+    ap.add_argument("to", nargs="?", type=Path,
+                    help="base/data_NNN for the game, 3rdparty/<its name> for a mod if omitted")
+    ap.add_argument("--all", action="store_true", help="pictures and sounds too")
+    ap.add_argument("--dry-run", action="store_true", help="only list the changes")
+    opts = ap.parse_intermixed_args(args)
+    what, to = opts.what, opts.to
     source = Path(what)
     if source.is_dir():
         decompile_all(sorted(source.rglob("*.cnut")))
@@ -100,7 +105,7 @@ def unpack(what="001", *args):
         origin = {i.filename: (z, i) for z in reversed(zips) for i in z.infolist()
                   if not i.is_dir() and (z is zips[0] or i.filename.startswith(DLC))}
         infos = [i for _, i in origin.values()]
-        if vanilla and "--all" not in flags:
+        if vanilla and not opts.all:
             tops = {"scripts", "ui"} | ({p.name for p in to.iterdir()} if to.exists() else set())
             infos = [i for i in infos if i.filename.split("/")[0] in tops]
         changed = [i for i in infos if differs(i, to / i.filename)]
@@ -108,7 +113,7 @@ def unpack(what="001", *args):
         gone = [p for p in to.rglob("*") if p.is_file() and not from_archive(p, to, names)]
         same = len(infos) - len(changed)
         print(f"{to}: {len(changed)} new or changed, {same} same, {len(gone)} gone")
-        if "--dry-run" in flags:
+        if opts.dry_run:
             print(*[i.filename for i in changed], *[f"gone: {p.relative_to(to)}" for p in gone],
                   sep="\n")
             return
