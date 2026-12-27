@@ -10,9 +10,9 @@
     live.py --client bro sq '::World.Assets.getMoney()'
     live.py --watch                     # games coming and going, campaigns, days, battles, hires, losses, level ups and perks, our mods' builds, errors
     live.py --watch x1                  # only x1's
-    live.py --notify SESSION bro --match 'ERROR|game is' --skip 'activeEntity null'
-                                        # type bro's matching events into Claude Code session SESSION's herdr pane
-    live.py --notify SESSION --off
+    live.py --notify 'tmux send-keys -t 3 {} Enter' bro --match 'ERROR|game is' --skip 'activeEntity null'
+                                        # have --watch run this on bro's matching events, {} is their text
+    live.py --notify 'tmux send-keys -t 3 {} Enter' --off
 
 Serves one command on 127.0.0.1:7779 until the game's page polls it and posts the result back.
 With LIVE_SERVER in .env (LIVE.md, "Games on other computers") --client, --clients and --watch serve them on 7780;
@@ -23,7 +23,7 @@ An expression's value is printed; Squirrel statements run as they are (`return x
 with `// patches: <mod> <build>`, a .nut calls ::Live.hook() (LIVE.md); on another build of that mod it's obsolete.
 Exit code: 0 ok, 1 the code failed, 2 no answer from the game.
 """
-import argparse, glob, json, os, queue, re, subprocess, sys, threading, time, uuid
+import argparse, glob, json, os, queue, re, shlex, shutil, subprocess, sys, threading, time, uuid
 from collections import Counter, deque
 from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 from urllib.error import URLError
@@ -220,14 +220,14 @@ class Watch:
         self.notify(line)
 
     def notify(self, line):
-        """Queues the line for the sessions it matches; a stack line goes with the error before it."""
-        for session, sub in load_json(NOTIFY).items():
+        """Queues the line for the commands it matches; a stack line goes with the error before it."""
+        for command, sub in load_json(NOTIFY).items():
             if not shown(line, sub["client"]):
                 continue
             if line.split("\t")[1:2] != [""]:
-                self.hits[session] = bool(re.search(sub["match"], line)) and not (sub["skip"] and re.search(sub["skip"], line))
-            if self.hits.get(session):
-                self.wake.put((session, line))
+                self.hits[command] = bool(re.search(sub["match"], line)) and not (sub["skip"] and re.search(sub["skip"], line))
+            if self.hits.get(command):
+                self.wake.put((command, line))
 
     def ask(self, c, lang, code, on):
         id = uuid.uuid4().hex
@@ -399,61 +399,28 @@ def paint(line):
 
 
 def wake(lines):
-    """Types each burst of a session's lines into its herdr pane, once nobody types there."""
+    """Runs a --notify command on each burst of its lines, a failed one again with those come since."""
     pending = {}
     while True:
         try:
-            s, l = lines.get(timeout=10)
+            command, l = lines.get(timeout=10)
             time.sleep(5)  # the rest of the burst: an error's stack
             while True:
-                pending.setdefault(s, []).append(l)
-                s, l = lines.get_nowait()
+                pending.setdefault(command, []).append(l)
+                command, l = lines.get_nowait()
         except queue.Empty:
             pass
-        for s in [s for s in pending if prompt(s, "[live watch]\n" + "\n".join(pending[s]))]:
-            del pending[s]
+        subs = load_json(NOTIFY)
+        pending = {c: ls for c, ls in pending.items() if c in subs and not tell(c, "[live watch]\n" + "\n".join(ls))}
 
 
-def herdr(*args):
-    r = subprocess.run(["herdr", *args], capture_output=True, text=True, timeout=30)
-    return r.stdout if r.returncode == 0 else None
-
-
-def herdr_agent(session):
-    agents = json.loads(herdr("agent", "list") or '{"result": {"agents": []}}')["result"]["agents"]
-    return next((a for a in agents if (a.get("agent_session") or {}).get("value") == session), None)
-
-
-ANSI, DIM = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]"), re.compile(r"\x1b\[2m.*?(?=\x1b\[(?:0|22)?m|$)")
-
-
-def typed_text(screen):
-    """What the user is typing in Claude Code's input box, its dim placeholder aside; None without the box."""
-    plain = [ANSI.sub("", DIM.sub("", line)) for line in screen]
-    starts = [i for i, line in enumerate(plain) if line.lstrip().startswith("❯")]
-    # The list of subagents below the box starts with ❯ too, the box is the one right under a border
-    boxed = [i for i in starts if i and plain[i - 1].strip().startswith("─")]
-    at = max(boxed or starts, default=None)
-    if at is None:
-        return None
-    box = []
-    for line in plain[at:]:
-        if line.strip().startswith("─"):
-            break
-        box.append(line.strip())
-    return " ".join(box).removeprefix("❯").strip()
-
-
-def prompt(session, text):
-    terminal = load_json(NOTIFY).get(session, {}).get("hc")
-    if terminal:
-        # hc send itself waits out a draft being typed there
-        return subprocess.run(["hc", "send", terminal, text], capture_output=True, timeout=600).returncode == 0
-    agent = herdr_agent(session)
-    if agent is None:
+def tell(command, text):
+    # No shell: the text has names given by players
+    try:
+        return subprocess.run([a.replace("{}", text) for a in shlex.split(command)],
+                              capture_output=True, timeout=600).returncode == 0
+    except (OSError, subprocess.SubprocessError):
         return False
-    screen = herdr("pane", "read", agent["pane_id"], "--source", "visible", "--ansi")
-    return screen is not None and typed_text(screen.splitlines()) == "" and herdr("agent", "prompt", agent["pane_id"], text) is not None
 
 
 def watch(ports, only):
@@ -545,9 +512,9 @@ def main():
     p.add_argument("--watch", nargs="?", const="", metavar="CLIENT",
                    help="tell what the games do, as it happens; only CLIENT's, a name or id, when given")
     p.add_argument("--name", nargs=2, metavar=("ID", "NAME"), help="name a machine")
-    p.add_argument("--notify", nargs="+", metavar=("SESSION", "CLIENT"),
-                   help="have --watch type the events into this Claude Code session's herdr pane, or into the herdr-core"
-                        " terminal it is called from; only CLIENT's when given")
+    p.add_argument("--notify", nargs="+", metavar=("COMMAND", "CLIENT"),
+                   help="have --watch run the command on the events, {} in it is their text; only CLIENT's when given."
+                        " One that fails is run again in 10 s")
     p.add_argument("--match", default="", help="--notify: only the events matching this regex (their stack lines go along)")
     p.add_argument("--skip", default="", help="--notify: not the events matching this regex")
     p.add_argument("--off", action="store_true", help="--notify: stop it")
@@ -563,15 +530,13 @@ def main():
         return
     if a.notify:
         subs = load_json(NOTIFY)
-        session, client = a.notify[0], a.notify[1] if len(a.notify) > 1 else ""
+        command, client = a.notify[0], a.notify[1] if len(a.notify) > 1 else ""
         if a.off:
-            subs.pop(session, None)
+            subs.pop(command, None)
+        elif "{}" not in command or not shutil.which(shlex.split(command)[0]):
+            sys.exit(f"live.py: --notify takes an existing command with {{}} for the events' text, not {command}")
         else:
-            sub = subs[session] = {"client": names.get(client, client), "match": a.match, "skip": a.skip}
-            if os.environ.get("HC_TERMINAL_ID"):
-                sub["hc"] = os.environ["HC_TERMINAL_ID"]
-            elif herdr_agent(session) is None:
-                sys.exit(f"live.py: no herdr pane runs Claude Code session {session}, nowhere to type its events")
+            subs[command] = {"client": names.get(client, client), "match": a.match, "skip": a.skip}
         with open(NOTIFY, "w") as f:
             json.dump(subs, f, indent=2)
         return

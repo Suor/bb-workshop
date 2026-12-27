@@ -30,12 +30,15 @@ Tailscale Funnel. Give the build only to those who agree to have code run in the
 ## The watcher
 
 `./live.py --watch` holds the ports and writes `watch.log`: games coming and going, battles, errors, patches. When
-starting work on someone's game, route its events to your session at once, if it runs in a herdr pane (otherwise
-follow `./live.py --watch x1` in the background):
+starting work on someone's game, route its events to your session at once, by a command typing `{}`, their text, into
+your terminal (without such a command follow `./live.py --watch x1` in the background):
 
 ```bash
-./live.py --notify <session id> x1 --match 'ERROR|game is|patch' --skip 'activeEntity null'
+./live.py --notify 'tmux send-keys -t <pane> {} Enter' x1 --match 'ERROR|game is|patch' --skip 'activeEntity null'
 ```
+
+The command runs without a shell, again in 10 s if it fails. Take one that waits while the user is typing there, if
+there is one: it should fail or hold the text then. The same `--notify '<command>'` with `--off` stops it.
 
 ## Live patches
 
