@@ -17,8 +17,9 @@ def check():
     base.rosetta("bard/rosetta_ru.nut")
 ```
 
-All dirs go into the zip, save for `tales`, `tests`, `docs`, `unpacked*`, `work` and those starting
-with `.` or `_`. `SOURCES = ["bard", "scripts"]` lists the only ones to zip instead of `EXCLUDE`.
+All dirs go into the zip, save for `tales`, `tests`, `docs`, `assets`, `readme_assets`, `unpacked*`,
+`work` and those starting with `.` or `_`. `SOURCES = ["bard", "scripts"]` lists the only ones to
+zip instead of `EXCLUDE`.
 
 A function there is a command, or redefines one. Its docstring is shown by `bb.py` without
 arguments, start it with a verb; a function without one isn't listed.

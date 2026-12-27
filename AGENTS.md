@@ -206,10 +206,10 @@ versions pinned for tests, not fresh ones.
 ## Patching a third-party mod
 
 A release we fix lives in `3rdparty/<name>/` as its own git repo: the release unpacked as is,
-committed as "Official version", then `tasks.py` with `MOD_NAME = "<release>_FIXED"`, then each fix
-as a commit. `bb.py install` there makes `mod_<release>_FIXED_<build>_TMP.zip`; the original must
-leave the game's data dir, as both would load. Do that with the game closed: it reads gfx from the
-zips it mounted at start.
+committed as "Official version" and tagged with its version, then each fix as a commit.
+`bb.py install` there makes `mod_<name>_1.2.0+3-<sha>_TMP.zip`, 1.2.0 with 3 commits of ours, and
+moves the original to `replaced_mods/` beside the game's data dir, as both would load. Do that with
+the game closed: it reads gfx from the zips it mounted at start.
 
 A mod whose source is on GitHub is a clone instead: upstream as `origin`, our fork as `fork`, our
 fixes on `main` atop upstream's. Each fix also goes upstream as its own PR: a branch from

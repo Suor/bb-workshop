@@ -1,6 +1,8 @@
 """Checking a mod and making its zip."""
+import hashlib
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -25,9 +27,9 @@ def run(*cmd, **kw):
         sys.exit(code)
 
 
-def git(*args):
+def git(*args, **kw):
     return subprocess.run(["git", *args], cwd=mod.DIR, capture_output=True, text=True,
-                          encoding="utf-8").stdout
+                          encoding="utf-8", **kw).stdout
 
 
 def has_repo():
@@ -67,6 +69,43 @@ BUILD = r"\d[^+_]*\+\d+-[0-9a-f]{7,}(?:-dirty\.\d{8}\.\d{4})?|\d{8}\.\d{4}"
 def installed(name):
     return [p for p in sorted(config.data_dir().glob("*_TMP.zip"))
             if re.fullmatch(rf"{re.escape(name)}(_({BUILD}))?_TMP\.zip", p.name)]
+
+
+# Other zips of the mod in the game's data dir, both would load: our builds under other names and
+# releases older than the sources, with all their scripts in git's history
+def copies():
+    own = {n for n in source_files() if n.startswith("scripts/!mods_preload/")}
+    found = []
+    for path in sorted(set(config.data_dir().glob("*.zip")) - set(installed(mod.zip_name()))):
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+            if own.isdisjoint(names):
+                continue
+            blobs = [z.read(n) for n in names
+                     if n.endswith(".nut") and not n.rsplit("/", 1)[-1].startswith("i_")]
+        shas = [hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest() for b in blobs]
+        if path.name.endswith("_TMP.zip") or has_repo() and "missing" not in git(
+                "cat-file", "--batch-check", input="\n".join(shas)):
+            found.append(path)
+        else:
+            print(f"{path.name} is of the same mod and not known to git, both will load")
+    return found
+
+
+# A running game reads gfx from the zips it has open
+def in_use(path):
+    return bool(shutil.which("fuser")) and not subprocess.run(["fuser", "-s", path]).returncode
+
+
+def put_away(path):
+    dir = config.data_dir().parent / "replaced_mods"
+    dir.mkdir(exist_ok=True)
+    to, n = dir / path.name, 0
+    while to.exists():
+        n += 1
+        to = dir / f"{path.name}.{n}"
+    path.rename(to)
+    print(f"Moved {path.name} to {dir}")
 
 
 def need_mod():
@@ -195,15 +234,20 @@ def zip():
 
 
 def install():
-    """check and put the mod into the game's data dir as <name>_<build>_TMP.zip"""
+    """check and put the mod into the game as <name>_<build>_TMP.zip in place of its other zips"""
     need_mod()
     mod.tasks["check"]()
+    others = copies()
+    if busy := [p.name for p in others if in_use(p)]:
+        sys.exit("Close the game to replace " + ", ".join(busy))
     name, build = mod.zip_name(), build_version()
     old, *rest = installed(name) or [None]
     for path in rest:
         path.unlink()
     extra = mod.tasks["extra_files"]() if "extra_files" in mod.tasks else {}
     write_zip(config.data_dir() / f"{name}_{build}_TMP.zip", source_files(), old, extra)
+    for path in others:
+        put_away(path)
 
 
 def clean():
