@@ -187,10 +187,12 @@ if (!("_LiveConsoleRun" in getroottable())) ::_LiveConsoleRun <- ::Time.getRealT
 local builds = "", zips = "";
 if ("_HackflowBuilds" in getroottable())
     foreach (k, v in ::_HackflowBuilds) builds += (builds == "" ? "" : "\x1e") + k + " " + v;
-if ("Zips" in ::Live) foreach (z in ::Live.Zips) zips += (zips == "" ? "" : "\x1e") + z;
+// An older Live Console has no ::Live
+local live = "Live" in getroottable() ? ::Live : {};
+if ("Zips" in live) foreach (z in live.Zips) zips += (zips == "" ? "" : "\x1e") + z;
 // Zips' names are brief, whole builds are inside
-if (!("Builds" in ::Live)) ::Live.Builds <- ::IO.enumerateFiles("builds/");
-if (::Live.Builds != null) foreach (z in ::Live.Builds) zips += (zips == "" ? "" : "\x1e") + z.slice(7);
+if (!("Builds" in live)) live.Builds <- ::IO.enumerateFiles("builds/");
+if (live.Builds != null) foreach (z in live.Builds) zips += (zips == "" ? "" : "\x1e") + z.slice(7);
 return campaign + "\t" + day + "\t" + origin + "\t" + battle + "\t" + (campaign == "" ? 0 : ::World.Statistics.getFallen().len()) + "\t" + fallen + "\t" + roster + "\t" + builds + "\t" + zips + "\t" + ::_LiveConsoleRun;
 """
 EVERY, GONE_AFTER = 10, 60
