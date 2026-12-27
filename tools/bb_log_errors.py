@@ -74,3 +74,5 @@ N = int(sys.argv[2]) if len(sys.argv) > 2 else 80
 for entry in out[:N]:
     print(entry)
     print()
+if not out:
+    print("No errors")

@@ -38,7 +38,8 @@ Clone the repos, don't copy: fixes go back as pull requests. A mod with no sourc
 
 - **Python** 3.11 or newer, nothing else from it.
 - **Adam's modkit** is Windows programs. In Linux and macOS they need `wine`.
-- **The game** is found through Steam. When it isn't, put `DATA_DIR=<its data dir>` into `.env`.
+- **The game** is found through Steam. When it isn't, put `DATA_DIR=<its data dir>` into `.env`,
+  all the settings are in `.env.sample`.
 - **squirrel**, a standalone interpreter, 3.x: from the system's packages or built from
   [its sources][squirrel]. In Windows it may be left out, the modkit's `sq.exe` is used then.
 - **bbtales** by its README, "Setup". It hasn't been tried in Windows or macOS yet: if it can't be

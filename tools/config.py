@@ -44,13 +44,19 @@ def data_dir():
     return path
 
 
+# Of the original game and of modern-bb-engine, the last one played
 def log_file():
-    docs = "Documents/Battle Brothers/log.html"
-    proton = f"compatdata/{APPID}/pfx/drive_c/users/steamuser/{docs}"
-    found = [d / proton for d in steam_dirs()] + [Path.home() / docs]
-    path = setting("LOG_FILE") or next((p for p in found if p.exists()), None)
+    docs, modern = "Documents/Battle Brothers", "battle-brothers-modern"
+    data = [os.environ.get("XDG_DATA_HOME"), os.environ.get("APPDATA"), "~/.local/share",
+            "~/Library/Application Support"]
+    dirs = [d / f"compatdata/{APPID}/pfx/drive_c/users/steamuser" / docs for d in steam_dirs()]
+    dirs += [Path.home() / docs, Path.home() / docs / modern]
+    dirs += [Path(d).expanduser() / modern for d in data if d]
+    logs = [d / "log.html" for d in dirs if (d / "log.html").exists()]
+    path = setting("LOG_FILE") or max(logs, key=lambda p: p.stat().st_mtime, default=None)
     if not path or not path.exists():
         sys.exit("The game's log isn't found, put LOG_FILE=<path to log.html> into .env")
+    print(path, file=sys.stderr)
     return path
 
 

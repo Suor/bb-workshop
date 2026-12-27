@@ -2,6 +2,7 @@
 /*
 !/.gitignore
 !/.ignore
+!/.env.sample
 !/README.md
 !/INSTALL.md
 !/AGENTS.md
