@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DECLARED = ("MOD_NAME", "TAG_NAME", "SOURCES", "INCLUDES", "ZIP_PREFIX", "WITH_IGNORED")
-NOT_SOURCES = {"tales", "tests", "docs", "unpacked", "work"}
+NOT_SOURCES = {"tales", "tests", "docs", "unpacked", "unpacked_brushes", "work"}
 
 tasks = {}  # all tasks, redefined ones as redefined: tasks["check"]() is the mod's own check
 
