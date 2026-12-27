@@ -38,10 +38,10 @@ def has_repo():
     return bool(top) and Path(top).resolve() != mod.ROOT
 
 
-# Its tag and version
+# Its tag and version, of the current branch: another one may have a later release
 def last_release():
     prefix = mod.TAG_NAME and mod.TAG_NAME + "-"
-    tags = git("tag", "--sort=v:refname", "--sort=creatordate", "--list",
+    tags = git("tag", "--merged", "HEAD", "--sort=v:refname", "--sort=creatordate", "--list",
                f"{prefix}[0-9]*", f"{prefix}v[0-9]*").split() if has_repo() else []
     return (tags[-1], tags[-1].removeprefix(prefix).removeprefix("v")) if tags else ("", "")
 
