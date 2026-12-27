@@ -156,7 +156,7 @@ The game runs Squirrel 3.0; the standalone `squirrel` and modern-bb-engine run 3
 - `World.getRoster(id)` of a missing id raises instead of returning null.
 
 `bbtales/lint.py <dir>` finds these with the game's own 3.0 compiler (bbtales runs it on tales). The
-full list: `bbtales/docs/SQUIRREL_3_0.md`; engine differences: its README, "Engine issues".
+full list: `bbtales/docs/squirrel_3_0.md`; engine differences: its README, "Engine issues".
 
 ## Testing
 
@@ -213,6 +213,9 @@ fixes on `main` atop upstream's. Each fix also goes upstream as its own PR: a br
 ## Style
 
 Lines are at most 100 characters in all code and docs: wrap what you write or change.
+
+Docs in a repo's root are named in capitals: `README.md`, those in `docs/` in small letters:
+`docs/tasks.md`.
 
 Docs your own change made stale are part of the change: fix them without asking. Docs carry no test,
 run or launch counts: they go stale.
