@@ -123,7 +123,7 @@ def write_zip(path, names, old=None, extra=None):
 
 
 def check_compile():
-    """syntax of every .nut"""
+    """compile every .nut to see if its syntax is right"""
     cmd, env = config.squirrel_cmd(), WINE_QUIET | os.environ
     out = os.devnull if cmd[-1].name != "sq.exe" else "NUL"
 
@@ -142,7 +142,7 @@ def check_compile():
 
 
 def test():
-    """syntax, then test.nut"""
+    """check syntax and run test.nut"""
     mod.tasks["check_compile"]()
     for path in ("test.nut", "tests/test.nut"):
         if (mod.DIR / path).exists():
@@ -150,7 +150,7 @@ def test():
 
 
 def check_gfx():
-    """no 16-bit PNG: the game's UI fails to load them silently"""
+    """look for 16-bit PNGs: the game's UI fails to load them silently"""
     def depth(path):
         with open(path, "rb") as f:
             head = f.read(25)
@@ -166,13 +166,13 @@ def check_gfx():
 
 
 def check():
-    """everything: syntax, tests, pictures"""
+    """check everything: syntax, tests, pictures"""
     mod.tasks["test"]()
     mod.tasks["check_gfx"]()
 
 
 def zip():
-    """check and make a release zip, named by the last git tag; FORCE=1 allows debug = true"""
+    """check and make a release zip, its version is the last git tag; FORCE=1 allows debug = true"""
     need_mod()
     mod.tasks["check"]()
     names = source_files()

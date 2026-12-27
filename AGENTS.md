@@ -31,14 +31,18 @@ rule there when they ask to remember one.
 `bb.py` in the workshop's root runs them, without arguments it lists them. It works on the mod whose
 dir it is run from: `cd mods/my_mod && python3 ../../bb.py check`.
 
-- `check` — syntax, `test.nut`, a guard against 16-bit PNGs, the mod's own checks;
-- `install` — check, then put the mod into the game's data dir in place of its previous build, as
+- `check` compiles every `.nut`, runs `test.nut` and the mod's own checks, looks for 16-bit PNGs,
+  which the game can't show.
+- `install` checks the mod and puts it into the game's data dir in place of its previous build, as
   `mod_<name>_0.5.0+abc1234_TMP.zip`, or `…+abc1234-dirty.<time>…` with uncommitted changes. The
-  game's log names the zips it loaded, and so their builds;
-- `zip` — a release zip named by the last git tag, `_MODIFIED` if the sources differ from it;
-- `log` — first errors of the game's log with their stacks; `log_rows` — the log as text;
-- `unpack` — the game's scripts, or a mod with `.cnut` files, decompiled; `pack_cnut` — back;
-- `brush` — unpack and pack sprite sheets.
+  game's log names the zips it loaded, and so their builds.
+- `zip` checks the mod and makes a release zip. It takes the version from the last git tag and adds
+  `_MODIFIED` if the sources have changed since.
+- `log` shows the first errors of the game's log with their stacks, `log_rows` shows the whole log
+  as text.
+- `unpack` extracts and decompiles the game's scripts, or a mod with `.cnut` files. `pack_cnut`
+  compiles them back.
+- `brush` unpacks and packs sprite sheets.
 
 A mod needs no setup for these: its name, dirs to zip and tags are told by its folder. To say
 otherwise put any of these into its `tasks.py`, or as `NAME = value` into its `Makefile`:

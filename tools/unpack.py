@@ -73,7 +73,7 @@ def decompile_all(paths):
 
 
 def unpack(what="001", *args):
-    """the game or a mod, decompiled: unpack [001|014|ZIP|DIR] [TO] [--all] [--dry-run]
+    """extract and decompile the game or a mod: unpack [001|014|ZIP|DIR] [TO] [--all] [--dry-run]
 
     001 is the game's scripts and ui, they go to base/data_001; a mod goes to 3rdparty/<its name>.
     Run again after a game update, it takes only what changed; the replaced goes to <TO>.old/.
@@ -168,7 +168,7 @@ def pack_cnut(dir="scripts"):
 
 
 def brush(*args):
-    """sprite sheets: brush unpack [--gfxPath DIR] FILE.brush [TO], or pack ... FILE.brush DIR"""
+    """unpack or pack a sprite sheet: brush unpack|pack [--gfxPath DIR] FILE.brush DIR"""
     p = kit("bbrusher.exe", *args)
     for line in (p.stdout + p.stderr).decode(errors="replace").splitlines():
         if not WINE_NOISE.search(line):
