@@ -34,9 +34,9 @@ after the task: `python3 bb.py check mods/my_mod`. Without it the current dir is
 - `check` compiles every `.nut`, runs `test.nut` and the mod's own checks, looks for 16-bit PNGs,
   which the game can't show.
 - `install` checks the mod and puts it into the game's data dir in place of its previous build, as
-  `mod_<name>_0.5.0+2-abc1234_TMP.zip`: the 2nd commit after 0.5.0, `-dirty.<time>` is added with
-  uncommitted changes. So `::IO.enumerateFiles("")` tells the builds in the game, the original's log
-  names them too.
+  `mod_<name>_0.5.0+2_TMP.zip`: the 2nd commit after 0.5.0, `-dirty` is added with uncommitted
+  changes. The original's log names the zips. The whole build, `0.5.0+2-abc1234-dirty.<time>`, is
+  inside, `::IO.enumerateFiles("builds/")` lists all the builds in the game.
 - `zip` checks the mod and makes a release zip. It takes the version from the last git tag and adds
   `_MODIFIED` if the sources have changed since.
 - `log` shows the first errors of the game's log with their stacks, `log_rows` shows the whole log
@@ -207,7 +207,7 @@ versions pinned for tests, not fresh ones.
 
 A release we fix lives in `3rdparty/<name>/` as its own git repo: the release unpacked as is,
 committed as "Official version" and tagged with its version, then each fix as a commit.
-`bb.py install` there makes `mod_<name>_1.2.0+3-<sha>_TMP.zip`, 1.2.0 with 3 commits of ours, and
+`bb.py install` there makes `mod_<name>_1.2.0+3_TMP.zip`, 1.2.0 with 3 commits of ours, and
 moves the original to `replaced_mods/` beside the game's data dir, as both would load. Do that with
 the game closed: it reads gfx from the zips it mounted at start.
 

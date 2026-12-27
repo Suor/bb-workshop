@@ -188,6 +188,9 @@ local builds = "", zips = "";
 if ("_HackflowBuilds" in getroottable())
     foreach (k, v in ::_HackflowBuilds) builds += (builds == "" ? "" : "\x1e") + k + " " + v;
 if ("Zips" in ::Live) foreach (z in ::Live.Zips) zips += (zips == "" ? "" : "\x1e") + z;
+// Zips' names are brief, whole builds are inside
+if (!("Builds" in ::Live)) ::Live.Builds <- ::IO.enumerateFiles("builds/");
+if (::Live.Builds != null) foreach (z in ::Live.Builds) zips += (zips == "" ? "" : "\x1e") + z.slice(7);
 return campaign + "\t" + day + "\t" + origin + "\t" + battle + "\t" + (campaign == "" ? 0 : ::World.Statistics.getFallen().len()) + "\t" + fallen + "\t" + roster + "\t" + builds + "\t" + zips + "\t" + ::_LiveConsoleRun;
 """
 EVERY, GONE_AFTER = 10, 60

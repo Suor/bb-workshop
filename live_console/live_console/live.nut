@@ -2,7 +2,7 @@
 // It wraps the method where new() takes it from and in the objects already made, so it lasts till the game restarts.
 ::Live.Unwrap <- {};
 
-// The zips in the data dir as the game started, a mod's one is named by its build
+// The zips in the data dir as the game started, a mod's one is named by its build in brief
 ::Live.Zips <- ::IO.enumerateFiles("").filter(@(_, _f) _f.find("/") == null);
 
 // A patch's wrapper has src "live:<name>", which the copies new() makes keep, and called with ::Live.Unwrap

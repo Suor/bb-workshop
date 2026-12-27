@@ -61,8 +61,9 @@ def build_version():
     return f"{version or 0}+{count}-{hash}" + (f"-dirty.{now}" if dirty else "")
 
 
-# What build_version() gives
-BUILD = r"\d[^+_]*\+\d+-[0-9a-f]{7,}(?:-dirty\.\d{8}\.\d{4})?|\d{8}\.\d{4}"
+# What build_version() gives, whole or as a zip is named: 0.5.0+2, 0.5.0+2-dirty
+BUILD = (r"\d[^+_]*\+\d+(?:-[0-9a-f]{7,})?(?:-dirty(?:\.\d{8}\.\d{4})?)?"
+         r"|\d{8}\.\d{4}")
 
 
 # Builds of a mod in the game's data dir, normally one
@@ -144,16 +145,20 @@ def source_files():
     return sorted(names)
 
 
+# The whole build is the name of an empty file there, the game can list these
+BUILDS = "builds/"
+
+
 # `old` is the zip to update, renamed to path if need be. A zip is replaced whole: a running game
 # keeps reading the one it opened
-def write_zip(path, names, old=None, extra=None):
+def write_zip(path, names, old=None, extra=None, build=None):
     old, extra = old or path, extra or {}
     new = {n: zlib.crc32((mod.DIR / n).read_bytes()) for n in names}
     new |= {n: zlib.crc32(text.encode()) for n, text in extra.items()}
     if old.exists():
         with zipfile.ZipFile(old) as z:
             crcs = {i.filename: i.CRC for i in z.infolist() if not i.is_dir()}
-        if new == crcs:
+        if path == old and new == {n: c for n, c in crcs.items() if not n.startswith(BUILDS)}:
             print(f"Archive is current: {old.name}")
             os.utime(old)
             return
@@ -163,6 +168,8 @@ def write_zip(path, names, old=None, extra=None):
             z.write(mod.DIR / n, n)
         for n, text in extra.items():
             z.writestr(n, text)
+        if build:
+            z.writestr(BUILDS + build + ".txt", "")
     if old.exists():
         old.replace(path)
     tmp.replace(path)
@@ -234,7 +241,7 @@ def zip():
 
 
 def install():
-    """check and put the mod into the game as <name>_<build>_TMP.zip in place of its other zips"""
+    """check and put the mod into the game as <name>_0.5.0+2_TMP.zip in place of its other zips"""
     need_mod()
     mod.tasks["check"]()
     others = copies()
@@ -245,7 +252,9 @@ def install():
     for path in rest:
         path.unlink()
     extra = mod.tasks["extra_files"]() if "extra_files" in mod.tasks else {}
-    write_zip(config.data_dir() / f"{name}_{build}_TMP.zip", source_files(), old, extra)
+    brief = re.sub(r"-[0-9a-f]{7,}|\.?\d{8}\.\d{4}", "", build)
+    path = config.data_dir() / "_".join(filter(None, [name, brief, "TMP.zip"]))
+    write_zip(path, source_files(), old, extra, f"{name}_{build}")
     for path in others:
         put_away(path)
 

@@ -54,7 +54,7 @@ return ::Live.hook("autopilot_hold_q", "scripts/states/tactical_state", function
 });
 ```
 
-The build is the one in the name of the mod's zip, see the game's latest `updated` line in `watch.log`. To send a patch at once:
+The build is the whole one, see the game's latest `updated` line in `watch.log`. To send a patch at once:
 `./live.py --client x1 sq - < patches/x1/<name>.nut`, it answers `<src>: N methods in M tables` for each hook, as
 the watcher's `patched` line does.
 
