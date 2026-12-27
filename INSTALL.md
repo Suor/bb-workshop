@@ -23,13 +23,13 @@ The base always, the rest by what the user does. When it's not clear, ask.
 | vanilla scripts | base | `base/data_001/` | `python3 bb.py unpack` |
 | Modern Hooks | base | `3rdparty/Modern-Hooks/` | [MSUTeam/Modern-Hooks][mh] |
 | MSU | base | `3rdparty/msu/` | [MSUTeam/MSU][msu] |
-| stdlib | base | `stdlib/` | [Suor/battle-brothers-stdlib][stdlib] |
 | bbtales | base | `bbtales/` | [Suor/bbtales][bbtales] |
+| stdlib | unit tests, mods using it | `3rdparty/stdlib/` | [battle-brothers-stdlib][stdlib] |
 | Adam's modhooks | old mods | `3rdparty/adams_hooks/` | [Nexus][adam], by the user |
 | Rosetta | translations | `rosetta/` | [Suor/battle-brothers-rosetta][rosetta] |
 | Reforged | its players | `3rdparty/reforged/` | [Battle-Modders/mod-reforged][rf] |
 | Modular Vanilla | Reforged | `3rdparty/mod_modular_vanilla/` | [Battle-Modders][mv] |
-| Legends | its players | `legends/` | [Legends-public][legends], about 1 GB |
+| Legends | its players | `3rdparty/legends/` | [Legends-public][legends], about 1 GB |
 | vanilla art | icons, sprites | `base/data_001/` | `python3 bb.py unpack 001 --all`, 1.3 GB |
 | the user's mods | | `mods/<name>/` | their GitHub or folder |
 
@@ -59,12 +59,12 @@ installed, paths relative to the root. Rules the user names go to `AGENTS.local.
 
 ```
 base/data_001/       # the game's scripts and ui, decompiled: look up classes, methods, constants
-stdlib/              # utility library for mods
 rosetta/             # localization framework; rosetta.py CLI
 bbtales/             # scenario tests runner
 modkit/              # BBBuilder with Adam's modkit, bb.py runs its programs
 3rdparty/
   msu/               # MSU, mod settings and compatibility library
+  stdlib/            # utility library for mods
 mods/
   my_mod/            # own mod, github.com/user/my_mod
 ```

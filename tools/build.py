@@ -142,7 +142,11 @@ def need_mod():
 def squirrel(script, *args, cwd=None):
     dirs = {"STDLIB_DIR": "stdlib", "ROSETTA_DIR": "rosetta",
             "LEGENDS_DIR": "legends/scripts", "SCRIPTS_DIR": "base/data_001/scripts"}
-    env = {k: f"{mod.ROOT / v}{os.sep}" for k, v in dirs.items()} | WINE_QUIET | os.environ
+    # One's own are in the root, others' are in 3rdparty/
+    for name, path in dirs.items():
+        root = mod.ROOT if (mod.ROOT / path).exists() else mod.ROOT / "3rdparty"
+        dirs[name] = f"{root / path}{os.sep}"
+    env = dirs | WINE_QUIET | os.environ
     p = subprocess.run([*config.squirrel_cmd(), script, *args], cwd=cwd or mod.DIR, env=env,
                        stderr=subprocess.PIPE)
     sys.stderr.buffer.write(p.stderr)
