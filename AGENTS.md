@@ -47,17 +47,14 @@ dir it is run from: `cd mods/my_mod && python3 ../../bb.py check`.
 A mod needs no setup for these. To change its name, tags or dirs to zip, or to add its own checks
 and commands, see `docs/tasks.md`.
 
-### Investigating a crash
-
-Use `bb.py log` to inspect failures — this is the default for almost any "what blew up" question.
-**The first error** is what usually matters, the rest is just a fallout.
-
 ### Debugging
 
-If you need to debug an issue, and you cannot find a fix from a crash stacktrace (or it doesn't have
-one), then use `logInfo()/logWarning()/logError()` calls and `bb.py log_rows` to read the log. The
-default filter drops engine and rosetta noise; use `--all` to disable, `--level error,warning`,
-`--tag SQ`, `--tail N` to narrow.
+Start with `bb.py log`, whatever has blown up. **The first error** is what usually matters, the rest
+is just a fallout.
+
+When the stack doesn't show the cause, or there is no error at all, add `logInfo()`, `logWarning()`
+or `logError()` calls and read the log with `bb.py log_rows`. It hides engine and rosetta noise,
+`--all` shows it; `--level error,warning`, `--tag SQ` and `--tail N` narrow the output.
 
 ## Mod architecture
 
