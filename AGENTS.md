@@ -34,8 +34,8 @@ rule there when they ask to remember one.
 - `check` compiles every `.nut`, runs `test.nut` and the mod's own checks, looks for 16-bit PNGs,
   which the game can't show.
 - `install` checks the mod and puts it into the game's data dir in place of its previous build, as
-  `mod_<name>_0.5.0+abc1234_TMP.zip`, or `…+abc1234-dirty.<time>…` with uncommitted changes. The
-  game's log names the zips it loaded, and so their builds.
+  `mod_<name>_0.5.0+abc1234_TMP.zip`, or `…+abc1234-dirty.<time>…` with uncommitted changes. So
+  `::IO.enumerateFiles("")` tells the builds in the game, the original's log names them too.
 - `zip` checks the mod and makes a release zip. It takes the version from the last git tag and adds
   `_MODIFIED` if the sources have changed since.
 - `log` shows the first errors of the game's log with their stacks, `log_rows` shows the whole log
@@ -55,6 +55,10 @@ is just a fallout.
 When the stack doesn't show the cause, or there is no error at all, add `logInfo()`, `logWarning()`
 or `logError()` calls and read the log with `bb.py log_rows`. It hides engine and rosetta noise,
 `--all` shows it; `--level error,warning`, `--tag SQ` and `--tail N` narrow the output.
+
+A running game with the Live Console mod answers `live_console/live.py sq|js '<code>'`: read its
+state (positions, items, skills) or try a fix without a restart, see `live_console/LIVE.md`. Before
+a live patch subscribe to the game's events ("The watcher" there).
 
 ## Mod architecture
 

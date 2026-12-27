@@ -10,12 +10,17 @@ APPID = "365360"
 KIT = [ROOT / "3rdparty/bbbuilder/tools", ROOT / "base"]  # Adam's modkit
 
 
-def setting(name):
+def value(name):
     env = ROOT / ".env"
     text = env.read_text(encoding="utf-8") if env.exists() else ""
     m = re.search(rf"^{name}=(.*)$", text, re.M)
-    value = os.environ.get(name) or (m and m[1].strip().strip("\"'"))
-    return value and Path(value.replace("\\ ", " ")).expanduser()
+    return os.environ.get(name) or (m and m[1].strip().strip("\"'"))
+
+
+def setting(name):
+    """A path set there."""
+    path = value(name)
+    return path and Path(path.replace("\\ ", " ")).expanduser()
 
 
 def steam_dirs():

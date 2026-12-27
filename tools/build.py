@@ -55,11 +55,14 @@ def build_version():
     return (version and version + "+") + hash + (f"-dirty.{now}" if dirty else "")
 
 
+# What build_version() gives
+BUILD = r"(?:\d[^+_]*\+)?[0-9a-f]{7,}(?:-dirty\.\d{8}\.\d{4})?|\d{8}\.\d{4}"
+
+
 # Builds of a mod in the game's data dir, normally one
 def installed(name):
-    build = r"(\d[^+]*\+)?[0-9a-f]{7,}(-dirty\.\d{8}\.\d{4})?|\d{8}\.\d{4}"
     return [p for p in sorted(config.data_dir().glob("*_TMP.zip"))
-            if re.fullmatch(rf"{re.escape(name)}(_({build}))?_TMP\.zip", p.name)]
+            if re.fullmatch(rf"{re.escape(name)}(_({BUILD}))?_TMP\.zip", p.name)]
 
 
 def need_mod():
@@ -103,10 +106,11 @@ def source_files():
 def write_zip(path, names, old=None, extra=None):
     old, extra = old or path, extra or {}
     new = {n: zlib.crc32((mod.DIR / n).read_bytes()) for n in names}
+    new |= {n: zlib.crc32(text.encode()) for n, text in extra.items()}
     if old.exists():
         with zipfile.ZipFile(old) as z:
             crcs = {i.filename: i.CRC for i in z.infolist() if not i.is_dir()}
-        if new == {n: c for n, c in crcs.items() if n not in extra} and extra.keys() <= crcs.keys():
+        if new == crcs:
             print(f"Archive is current: {old.name}")
             os.utime(old)
             return
@@ -194,7 +198,7 @@ def install():
     old, *rest = installed(name) or [None]
     for path in rest:
         path.unlink()
-    extra = mod.tasks["extra_files"](build) if "extra_files" in mod.tasks else {}
+    extra = mod.tasks["extra_files"]() if "extra_files" in mod.tasks else {}
     write_zip(config.data_dir() / f"{name}_{build}_TMP.zip", source_files(), old, extra)
 
 

@@ -11,6 +11,10 @@
 !/hook.py
 !/tools/
 !/docs/
+!/live_console/
+/live_console/*.json
+/live_console/watch.log
+/live_console/patches/
 !/.agents/
 !/.claude/
 /.claude/*

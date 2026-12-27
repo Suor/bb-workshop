@@ -35,6 +35,8 @@ Then just ask, in this folder or in your mod's one:
 - `AGENTS.local.md` — your own rules, for any agent. Write them or tell the agent to.
 - `bb.py` — checks a mod, zips and installs it, unpacks the game and others' mods, reads the log.
   Add your own commands in `tasks.py` ([how](docs/tasks.md)).
+- `live_console/` — a mod letting the agent look into your running game and try fixes in it, by
+  [its guide](live_console/LIVE.md).
 - `mods/` — your mods, `3rdparty/` — those of others.
 
 Learnt something others would trip over too? Tell the agent to send it here as a pull request.
