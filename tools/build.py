@@ -44,19 +44,23 @@ def last_release():
     return (tags[-1], tags[-1].removeprefix(prefix).removeprefix("v")) if tags else ("", "")
 
 
-# 0.5.0+abc1234 is commit abc1234 made after 0.5.0, a time is added when its files are changed
+# 0.5.0+2-abc1234 is the mod's 2nd commit after 0.5.0, so later builds have greater numbers.
+# A time is added when its files are changed
 def build_version():
     now = time.strftime("%Y%m%d.%H%M")
     hash = git("rev-parse", "--short", "HEAD").strip() if has_repo() else ""
     if not hash:
         return now
-    version = last_release()[1]
+    tag, version = last_release()
+    # Merges never make the full history shorter
+    count = git("rev-list", "--count", "--full-history", f"{tag}..HEAD" if tag else "HEAD",
+                "--", ".").strip()
     dirty = git("status", "--porcelain", "--", *mod.SOURCES)
-    return (version and version + "+") + hash + (f"-dirty.{now}" if dirty else "")
+    return f"{version or 0}+{count}-{hash}" + (f"-dirty.{now}" if dirty else "")
 
 
 # What build_version() gives
-BUILD = r"(?:\d[^+_]*\+)?[0-9a-f]{7,}(?:-dirty\.\d{8}\.\d{4})?|\d{8}\.\d{4}"
+BUILD = r"\d[^+_]*\+\d+-[0-9a-f]{7,}(?:-dirty\.\d{8}\.\d{4})?|\d{8}\.\d{4}"
 
 
 # Builds of a mod in the game's data dir, normally one

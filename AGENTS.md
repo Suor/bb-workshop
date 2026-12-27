@@ -34,8 +34,9 @@ after the task: `python3 bb.py check mods/my_mod`. Without it the current dir is
 - `check` compiles every `.nut`, runs `test.nut` and the mod's own checks, looks for 16-bit PNGs,
   which the game can't show.
 - `install` checks the mod and puts it into the game's data dir in place of its previous build, as
-  `mod_<name>_0.5.0+abc1234_TMP.zip`, or `…+abc1234-dirty.<time>…` with uncommitted changes. So
-  `::IO.enumerateFiles("")` tells the builds in the game, the original's log names them too.
+  `mod_<name>_0.5.0+2-abc1234_TMP.zip`: the 2nd commit after 0.5.0, `-dirty.<time>` is added with
+  uncommitted changes. So `::IO.enumerateFiles("")` tells the builds in the game, the original's log
+  names them too.
 - `zip` checks the mod and makes a release zip. It takes the version from the last git tag and adds
   `_MODIFIED` if the sources have changed since.
 - `log` shows the first errors of the game's log with their stacks, `log_rows` shows the whole log
