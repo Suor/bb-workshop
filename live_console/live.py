@@ -9,7 +9,7 @@
     live.py --name 3fa2c1d0e5b6a798 bro
     live.py --client bro sq '::World.Assets.getMoney()'
     live.py --watch                     # games coming and going, campaigns, days, battles, hires, losses, level ups and perks, our mods' builds, errors
-    live.py --watch x1                  # only x1's, other games aren't asked anything
+    live.py --watch x1                  # only x1's
     live.py --notify 'tmux send-keys -t 3 {} Enter' bro --match 'ERROR|game is' --skip 'activeEntity null'
                                         # have --watch run this on bro's matching events, {} is their text
     live.py --notify 'tmux send-keys -t 3 {} Enter' --off
@@ -258,7 +258,7 @@ class Watch:
             elif c.gone:
                 c.back, c.asked = True, 0  # STATE tells a restart from a reconnect
             c.seen, c.gone = now, False
-            if self.only in ("", self.names.get(client, client)) and now - c.asked > EVERY:
+            if now - c.asked > EVERY:
                 c.asked = now
                 self.ask(c, "sq", STATE, lambda r: self.state(c, r))
                 self.ask(c, "js", LOG_ERRORS, lambda r: self.errors(c, r))
