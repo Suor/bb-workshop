@@ -10,7 +10,7 @@ from pathlib import Path
 import base
 import config
 import mod
-from build import BUILDS, build_version, copies, in_use, installed, put_away
+from build import BUILDS, build_version, check_replaceable, copies, installed, put_away
 
 WITH_IGNORED = True  # their authors ignore packed brushes, a mod needs them
 BUILDER = mod.ROOT / "3rdparty/bbbuilder"
@@ -29,8 +29,7 @@ def install():
     names = {part: f"mod_{mod.MOD_NAME}_{part}" for part in parts}
     ours = [p for name in names.values() for p in installed(name)]
     others = [p for p in copies() if p not in ours]
-    if busy := [p.name for p in others + ours if in_use(p)]:
-        sys.exit("Close the game to replace " + ", ".join(busy))
+    check_replaceable(others + ours)
     with tempfile.TemporaryDirectory(dir=config.data_dir().parent) as tmp:
         built = [_bbbuilder(Path(tmp), names[part], args) for part, args in parts.items()]
         for path in ours:

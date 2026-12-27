@@ -72,9 +72,13 @@ def installed(name):
             if re.fullmatch(rf"{re.escape(name)}(_({BUILD}))?_TMP\.zip", p.name)]
 
 
+def preloads(names):
+    return {n for n in names if n.startswith("scripts/!mods_preload/") and n.endswith(".nut")}
+
+
 # Other zips of the mod in the game's data dir, both would load
 def copies():
-    own = {n for n in source_files() if n.startswith("scripts/!mods_preload/")}
+    own = preloads(source_files())
     found = []
     for path in sorted(set(config.data_dir().glob("*.zip")) - set(installed(mod.zip_name()))):
         with zipfile.ZipFile(path) as z:
@@ -94,6 +98,22 @@ def is_known(path):
     return has_repo() and "missing" not in git("cat-file", "--batch-check", input="\n".join(shas))
 
 
+# Has other mods too, which would go away with it
+def is_pack(path):
+    with zipfile.ZipFile(path) as z:
+        others = preloads(z.namelist()) - preloads(source_files())
+    return bool(others) and not is_known(path)
+
+
+# Stops if these zips can't be replaced
+def check_replaceable(paths):
+    if packs := [p.name for p in paths if is_pack(p)]:
+        sys.exit(f"Has other mods along with {mod.MOD_NAME}, sort it out by hand: "
+                 + ", ".join(packs))
+    if busy := [p.name for p in paths if in_use(p)]:
+        sys.exit("Close the game to replace " + ", ".join(busy))
+
+
 # A running game reads gfx from the zips it has open
 def in_use(path):
     return bool(shutil.which("fuser")) and not subprocess.run(["fuser", "-s", path]).returncode
@@ -110,7 +130,7 @@ def put_away(path):
     path.rename(to)
     print(f"Moved {path.name} to {dir}")
     if not known:
-        print("WARNING: its scripts aren't in git, a newer release or a pack of mods?")
+        print("WARNING: its scripts aren't in git, a newer release?")
 
 
 def need_mod():
@@ -249,8 +269,7 @@ def install():
     need_mod()
     mod.tasks["check"]()
     others = copies()
-    if busy := [p.name for p in others if in_use(p)]:
-        sys.exit("Close the game to replace " + ", ".join(busy))
+    check_replaceable(others)
     name, build = mod.zip_name(), build_version()
     old, *rest = installed(name) or [None]
     for path in rest:
