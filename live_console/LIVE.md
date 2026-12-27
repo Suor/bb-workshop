@@ -29,28 +29,20 @@ Tailscale Funnel. Give the build only to those who agree to have code run in the
 
 ## The watcher
 
-`./live.py --watch` holds the ports and writes `watch.log`: games coming and going, battles, errors,
-patches. When starting work on someone's game, subscribe to its events at once. In Claude Code give
-this to Monitor, with the longest timeout, and start it again each time it expires:
+`./live.py --watch` holds the ports and writes `watch.log`: games coming and going, battles, errors, patches. When
+starting work on someone's game, route its events to your session at once, by a command typing `{}`, their text, into
+your terminal (without such a command follow `./live.py --watch x1` in the background):
 
 ```bash
-./live.py --watch x1 2>&1 | grep -E --line-buffered 'ERROR|game is|patch|Traceback'
+./live.py --notify 'tmux send-keys -t <pane> {} Enter' x1 --match 'ERROR|game is|patch' --skip 'activeEntity null'
 ```
 
-An agent with nothing like that follows `./live.py --watch x1` in the background, or has the events
-typed into its terminal:
-
-```bash
-./live.py --notify 'tmux send-keys -t <pane> {} Enter' x1 --match 'ERROR|game is|patch' \
-    --skip 'activeEntity null'
-```
-
-The command runs without a shell, again in 10 s if it fails, and gets in the way of a user typing
-there. The same `--notify '<command>'` with `--off` stops it.
+The command runs without a shell, again in 10 s if it fails. Take one that waits while the user is typing there, if
+there is one: it should fail or hold the text then. The same `--notify '<command>'` with `--off` stops it.
 
 ## Live patches
 
-First subscribe to the game's events (The watcher): a patch's errors show only there.
+First subscribe to the game's events (The watcher, `--notify`): a patch's errors show only there.
 
 A fix not yet in the player's build goes in as `patches/<client>/<name>.nut`. The watcher sends it once each game run
 while the mod's build is the one its first line names, and marks it obsolete once the player installs another:
