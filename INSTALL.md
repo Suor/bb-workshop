@@ -36,7 +36,7 @@ The base always, the rest by what the user does. When it's not clear, ask.
 Clone the repos, don't copy: fixes go back as pull requests. A mod with no sources around:
 `python3 bb.py unpack <its zip>`.
 
-- **Python** 3.11 or newer, nothing else from it.
+- **Python** 3.12 or newer, no packages.
 - **Adam's modkit** is Windows programs. In Linux and macOS they need `wine`.
 - **The game** is found through Steam or GOG. When it isn't, put `DATA_DIR=<its data dir>` into
   `.env`, all the settings are in `.env.sample`.

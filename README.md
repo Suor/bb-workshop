@@ -14,7 +14,7 @@ Set up https://github.com/Suor/bb-workshop. Get my mods from github and set up f
 Set up https://github.com/Suor/bb-workshop to fix mods for myself. I play Reforged.
 ```
 
-It follows [INSTALL.md](INSTALL.md). You need the game itself, git and Python 3.11.
+It follows [INSTALL.md](INSTALL.md). You need the game itself, git and Python 3.12 or newer.
 
 Then just ask, in this folder or in your mod's one:
 
