@@ -12,7 +12,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 APPID = "365360"
-KIT = [ROOT / "3rdparty/bbbuilder/tools", ROOT / "base"]  # Adam's modkit
+KIT = [ROOT / "modkit/tools", ROOT / "base"]  # Adam's modkit
 
 
 def value(name):

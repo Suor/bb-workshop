@@ -19,7 +19,7 @@ The base always, the rest by what the user does. When it's not clear, ask.
 
 | What | For | Where to | From |
 | --- | --- | --- | --- |
-| Adam's modkit | base | `3rdparty/bbbuilder/` | `BBBuilder.zip` of [BBbuilder's release][bbb] |
+| BBBuilder by TaroEld, Adam's modkit in it | base | `modkit/` | [BBBuilder.zip][bbb] |
 | vanilla scripts | base | `base/data_001/` | `python3 bb.py unpack` |
 | Modern Hooks | base | `3rdparty/Modern-Hooks/` | [MSUTeam/Modern-Hooks][mh] |
 | MSU | base | `3rdparty/msu/` | [MSUTeam/MSU][msu] |
@@ -62,6 +62,7 @@ base/data_001/       # the game's scripts and ui, decompiled: look up classes, m
 stdlib/              # utility library for mods
 rosetta/             # localization framework; rosetta.py CLI
 bbtales/             # scenario tests runner
+modkit/              # BBBuilder with Adam's modkit, bb.py runs its programs
 3rdparty/
   msu/               # MSU, mod settings and compatibility library
 mods/
@@ -123,7 +124,7 @@ and the same for its translation, `unpack 014`. It takes the installed `.dat`, d
 changed, and moves what it replaces to `base/data_NNN.old/`: move that away first, so that it holds
 one update. `--dry-run` lists the changes.
 
-[bbb]: https://github.com/TaroEld/BBbuilder/releases/latest
+[bbb]: https://github.com/TaroEld/BBbuilder/releases/latest/download/BBBuilder.zip
 [mh]: https://github.com/MSUTeam/Modern-Hooks
 [msu]: https://github.com/MSUTeam/MSU
 [stdlib]: https://github.com/Suor/battle-brothers-stdlib

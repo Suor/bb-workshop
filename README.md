@@ -34,6 +34,6 @@ The ... mod breaks with Reforged, fix it
   Add your own commands in `tasks.py` ([how](docs/tasks.md)).
 - `live_console/` — a mod letting the agent look into your running game and try fixes in it, by
   [its guide](live_console/LIVE.md).
-- `mods/` — your mods, `3rdparty/` — those of others.
+- `mods/` — your mods, `3rdparty/` — others' mods and libraries.
 
 Learnt something others would trip over too? Tell the agent to send it here as a pull request.

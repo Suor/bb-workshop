@@ -13,7 +13,7 @@ import mod
 from build import BUILDS, build_version, check_replaceable, copies, installed, put_away
 
 WITH_IGNORED = True  # their authors ignore packed brushes, a mod needs them
-BUILDER = mod.ROOT / "3rdparty/bbbuilder"
+BUILDER = mod.ROOT / "modkit"
 
 
 def check():
