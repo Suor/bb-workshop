@@ -72,25 +72,26 @@ def installed(name):
             if re.fullmatch(rf"{re.escape(name)}(_({BUILD}))?_TMP\.zip", p.name)]
 
 
-# Other zips of the mod in the game's data dir, both would load: our builds under other names and
-# releases older than the sources, with all their scripts in git's history
+# Other zips of the mod in the game's data dir, both would load
 def copies():
     own = {n for n in source_files() if n.startswith("scripts/!mods_preload/")}
     found = []
     for path in sorted(set(config.data_dir().glob("*.zip")) - set(installed(mod.zip_name()))):
         with zipfile.ZipFile(path) as z:
-            names = z.namelist()
-            if own.isdisjoint(names):
-                continue
-            blobs = [z.read(n) for n in names
-                     if n.endswith(".nut") and not n.rsplit("/", 1)[-1].startswith("i_")]
-        shas = [hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest() for b in blobs]
-        if path.name.endswith("_TMP.zip") or has_repo() and "missing" not in git(
-                "cat-file", "--batch-check", input="\n".join(shas)):
-            found.append(path)
-        else:
-            print(f"{path.name} is of the same mod and not known to git, both will load")
+            if not own.isdisjoint(z.namelist()):
+                found.append(path)
     return found
+
+
+# A build of ours or a release older than the sources, with all its scripts in git's history
+def is_known(path):
+    if path.name.endswith("_TMP.zip"):
+        return True
+    with zipfile.ZipFile(path) as z:
+        blobs = [z.read(n) for n in z.namelist()
+                 if n.endswith(".nut") and not n.rsplit("/", 1)[-1].startswith("i_")]
+    shas = [hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest() for b in blobs]
+    return has_repo() and "missing" not in git("cat-file", "--batch-check", input="\n".join(shas))
 
 
 # A running game reads gfx from the zips it has open
@@ -105,8 +106,11 @@ def put_away(path):
     while to.exists():
         n += 1
         to = dir / f"{path.name}.{n}"
+    known = is_known(path)
     path.rename(to)
     print(f"Moved {path.name} to {dir}")
+    if not known:
+        print("WARNING: its scripts aren't in git, a newer release or a pack of mods?")
 
 
 def need_mod():
