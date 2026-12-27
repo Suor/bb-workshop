@@ -23,7 +23,8 @@ rule there when they ask to remember one.
 5. What is seen on the screen: look at it in the game yourself, each state of it (empty, long, every
    language).
 6. Think of the consequences: campaigns already going, the mod added to or removed from one, other
-   mods changing the same.
+   mods changing the same. A tale with `// stages:` saves with one set of mods and loads with
+   another, e.g. an old version, then yours (`bbtales/README.md`, "Matrix").
 7. Tales run in the original game (`--env game`) before a release, not before each commit.
 
 ## Commands
