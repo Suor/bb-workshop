@@ -38,9 +38,6 @@ Clone the repos, don't copy: fixes go back as pull requests. A mod with no sourc
 
 - **Python** 3.11 or newer, nothing else from it.
 - **Adam's modkit** is Windows programs. In Linux and macOS they need `wine`.
-- **Reforged** from its sources is built by BBBuilder, the modkit is a part of it. It needs .NET 7
-  or newer. In Linux and macOS that is its runtime for Windows of [.NET 8][dotnet],
-  `dotnet-runtime-<version>-win-x64.zip`, unpacked into `3rdparty/bbbuilder/dotnet/`.
 - **The game** is found through Steam or GOG. When it isn't, put `DATA_DIR=<its data dir>` into
   `.env`, all the settings are in `.env.sample`.
 - **squirrel**, a standalone interpreter, 3.x: from the system's packages or built from
@@ -127,7 +124,6 @@ changed, and moves what it replaces to `base/data_NNN.old/`: move that away firs
 one update. `--dry-run` lists the changes.
 
 [bbb]: https://github.com/TaroEld/BBbuilder/releases/latest
-[dotnet]: https://dotnet.microsoft.com/download/dotnet/8.0
 [mh]: https://github.com/MSUTeam/Modern-Hooks
 [msu]: https://github.com/MSUTeam/MSU
 [stdlib]: https://github.com/Suor/battle-brothers-stdlib

@@ -62,13 +62,18 @@ def _bbbuilder(dir, name, args):
     exe, settings = BUILDER / "BBBuilder.exe", BUILDER / "tools/config.json"
     if not exe.exists():
         sys.exit("No BBBuilder.exe, install Adam's modkit by INSTALL.md")
+    dotnet = BUILDER / "dotnet"
+    if os.name != "nt" and not (dotnet / "dotnet.exe").exists():
+        sys.exit("BBBuilder needs .NET for Windows, it runs under wine: download"
+                 " dotnet-runtime-<version>-win-x64.zip from\n"
+                 f"https://dotnet.microsoft.com/download/dotnet/8.0 and unpack it into {dotnet}/")
 
     def win(path):
         return str(path) if os.name == "nt" else "Z:" + str(path).replace("/", "\\")
 
     env = {"DOTNET_ROLL_FORWARD": "Major"} | os.environ
     if os.name != "nt":
-        env |= {"WINEDEBUG": "-all", "DOTNET_ROOT": win(BUILDER / "dotnet")}
+        env |= {"WINEDEBUG": "-all", "DOTNET_ROOT": win(dotnet)}
     # It has no other way to be told where to put a zip
     kept = settings.read_bytes() if settings.exists() else None
     settings.write_text(json.dumps({
