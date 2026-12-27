@@ -5,13 +5,20 @@ them before downloading anything big.
 
 ## 1. The folder
 
-Clone this repo where the user wants it, the current folder if it's empty. In Windows links need
-Developer Mode and `git clone -c core.symlinks=true`; if they still come out as small text files,
-make `CLAUDE.md` a copy of `AGENTS.md`, `CLAUDE.local.md` of `AGENTS.local.md`, `.claude/CLAUDE.md`
-of `MAP.md` and `.claude/skills` of `.agents/skills`, and hide that from git with `git update-index
---skip-worktree`.
+Clone this repo where the user wants it, the current folder if it's empty. Everything put there
+besides the repo's own files is ignored by its git.
 
-Everything put into the folder besides the repo's own files is ignored by its git.
+In Windows the repo's links come out as small text files. Replace them, in `cmd`, no admin rights
+needed:
+
+```bat
+echo @AGENTS.md> CLAUDE.md
+echo @AGENTS.local.md> CLAUDE.local.md
+echo @../MAP.md> .claude\CLAUDE.md
+del .claude\skills
+mklink /J .claude\skills .agents\skills
+git update-index --skip-worktree CLAUDE.md CLAUDE.local.md .claude/CLAUDE.md .claude/skills
+```
 
 ## 2. What to install
 
@@ -80,8 +87,9 @@ We translate to German with Rosetta only. How to, terminology and style: `rosett
 `mods/<name>/` alike. Look which agents the user has (`claude`, `codex`, `agy`, others) and offer to
 set up all of them.
 
-- **Claude Code**: nothing to do, it reads both itself by the links `.claude/CLAUDE.md` and
-  `CLAUDE.local.md`.
+- **Claude Code** reads both itself, by `.claude/CLAUDE.md` and `CLAUDE.local.md`. At the first
+  start in a mod it asks to allow external imports: the user chooses "Yes" themselves, tell them
+  beforehand. "No" is preselected, and it won't ask again.
 - **Codex**: the hook, in `~/.codex/hooks.json`. At the next start Codex shows "Hooks need review":
   the user chooses "Trust all and continue" themselves, tell them beforehand.
 - **agy**: the hook, in `~/.gemini/config/hooks.json`.
