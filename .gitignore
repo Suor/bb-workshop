@@ -4,6 +4,7 @@
 !/.ignore
 !/.env.sample
 !/README.md
+!/LICENSE
 !/INSTALL.md
 !/AGENTS.md
 !/CLAUDE.md
