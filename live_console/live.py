@@ -196,13 +196,13 @@ if (live.Builds != null) foreach (z in live.Builds) zips += (zips == "" ? "" : "
 return campaign + "\t" + day + "\t" + origin + "\t" + battle + "\t" + (campaign == "" ? 0 : ::World.Statistics.getFallen().len()) + "\t" + fallen + "\t" + roster + "\t" + builds + "\t" + zips + "\t" + ::_LiveConsoleRun;
 """
 EVERY, GONE_AFTER = 10, 60
-KEPT = "run", "builds", "campaign", "day", "battle", "fallen", "roster", "growth"
+KEPT = "run", "patched", "builds", "campaign", "day", "battle", "fallen", "roster", "growth"
 
 
 class Client:
     def __init__(self, id):
         self.id, self.queue, self.seen, self.gone, self.asked = id, deque(), 0, False, 0
-        self.back, self.run, self.patched = False, None, set()
+        self.back, self.run, self.patched = False, None, []
         self.campaign = self.day = self.battle = self.roster = self.growth = self.builds = None
         self.fallen = 0
 
@@ -279,7 +279,7 @@ class Watch:
         elif c.back:
             self.out(c, "game is back")
         if run != c.run:
-            c.patched = set()
+            c.patched = []
         c.back, c.run = False, run
         builds = dict(b.split(" ", 1) for b in builds.split("\x1e") if b)
         builds |= {m[1]: m[2] for z in zips.split("\x1e") if (m := ZIP.fullmatch(z))}
@@ -335,7 +335,7 @@ class Watch:
             lang = {".nut": "sq", ".js": "js"}.get(ext)
             if not lang or name in c.patched:
                 continue
-            c.patched.add(name)
+            c.patched.append(name)
             with open(path) as f:
                 code = f.read()
             m = re.match(r"// patches: (\S+) (\S+)", code)
