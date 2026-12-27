@@ -1,0 +1,3 @@
+# rg looks here in spite of .gitignore
+!/*
+!/3rdparty/*

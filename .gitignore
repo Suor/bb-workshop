@@ -1,0 +1,21 @@
+# What is installed and one's own things stay out, only the workshop itself is in
+/*
+!/.gitignore
+!/.ignore
+!/README.md
+!/INSTALL.md
+!/AGENTS.md
+!/CLAUDE.md
+!/CLAUDE.local.md
+!/bb.py
+!/hook.py
+!/tools/
+!/.agents/
+!/.claude/
+/.claude/*
+!/.claude/skills
+!/.claude/CLAUDE.md
+!/3rdparty/
+/3rdparty/*
+!/3rdparty/tasks.py
+__pycache__/
