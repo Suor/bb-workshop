@@ -28,7 +28,8 @@ rule there when they ask to remember one.
 
 ## Commands
 
-`python3 bb.py` in the root lists them. Run it from a mod's dir (`python3 ../../bb.py check`):
+`bb.py` in the workshop's root runs them, without arguments it lists them. It works on the mod whose
+dir it is run from: `cd mods/my_mod && python3 ../../bb.py check`.
 
 - `check` — syntax, `test.nut`, a guard against 16-bit PNGs, the mod's own checks;
 - `install` — check, then put the mod into the game's data dir in place of its previous build, as
