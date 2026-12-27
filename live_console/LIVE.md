@@ -1,7 +1,7 @@
 # Working with a running game
 
 The Live Console mod polls `live.py` from the game's page and runs what it gets; `::Live` in the game holds the mod
-and its patching helpers (`live_console/live.nut`). Install it with `python3 bb.py -C live_console install` and
+and its patching helpers (`live_console/live.nut`). Install it with `python3 bb.py install -d live_console` and
 restart the game. It needs MSU, Modern Hooks and stdlib.
 
 It gives full control over the game to whoever answers it, so it asks this computer only, and no release for players

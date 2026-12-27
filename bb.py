@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""bb.py [-C DIR] TASK [ARG...]: runs a task, in DIR if given. `bb.py` alone lists them.
+"""bb.py TASK [ARG...] [-d DIR]: runs a task, in DIR if given. `bb.py` alone lists them.
 
 Tasks are functions. The common ones are in tools/, each tasks.py from here down to the current dir
 adds its own or redefines them. There `import base` is the level above: base.check() is its check.
@@ -52,9 +52,10 @@ def main(name=None, *args):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if args[:1] == ["-C"]:
-        if not args[1:] or not os.path.isdir(args[1]):
-            sys.exit("bb.py -C DIR TASK: no such dir")
-        os.chdir(args[1])
-        args = args[2:]
+    if "-d" in args:
+        i = args.index("-d")
+        if not args[i + 1:] or not os.path.isdir(args[i + 1]):
+            sys.exit("bb.py TASK -d DIR: no such dir")
+        os.chdir(args[i + 1])
+        del args[i:i + 2]
     main(*args)
