@@ -155,13 +155,15 @@ never a side effect of a fix.
 
 ### Squirrel 3.0
 
-The game runs Squirrel 3.0; the standalone `squirrel` and modern-bb-engine run 3.2 and accept more
-(bbtales's `--env code` runs 3.0). Mods and their tests (`<mod>/tales/`) must stick to 3.0:
+The game runs Squirrel 3.0; the standalone `squirrel` is 3.2 and accepts more, modern-bb-engine is
+3.2 made to act as 3.0, save for closures in generators and 64-bit integers. Mods and their tests
+(`<mod>/tales/`) must stick to 3.0:
 
 - `push`, `append`, `extend`, `insert`, `resize`, `reverse`, `sort`, `clear` return null — call them
   as statements, never use their value.
 - Tables have no `keys()`, `values()`, `filter()`, `map()`; `reduce` takes no initial value,
-  `tointeger` no base, `tolower`/`toupper` no range; no `in` on a class.
+  `tointeger` no base, `tolower`/`toupper` no range,
+  `assert` no message; no `in` on a class.
 - A statement after an if-block on the same line (`if (c) { ... } return;`) doesn't compile.
 - A closure made inside a generator reads the generator's locals as null after a `yield`.
 - `World.getRoster(id)` of a missing id raises instead of returning null.
