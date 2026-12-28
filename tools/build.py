@@ -62,7 +62,7 @@ def build_version():
     return f"{version or 0}+{count}-{hash}" + (f"-dirty.{now}" if dirty else "")
 
 
-# What build_version() gives, whole or as a zip is named: 0.5.0+2, 0.5.0+2-dirty
+# What build_version() gives; earlier zips had it in their names, brief: 0.5.0+2, 0.5.0+2-dirty
 BUILD = (r"\d[^+_]*\+\d+(?:-[0-9a-f]{7,})?(?:-dirty(?:\.\d{8}\.\d{4})?)?"
          r"|\d{8}\.\d{4}")
 
@@ -281,7 +281,7 @@ def zip():
 
 
 def install():
-    """check and put the mod into the game as <name>_0.5.0+2_TMP.zip in place of its other zips"""
+    """check and put the mod into the game as <name>_TMP.zip in place of its other zips"""
     need_mod()
     mod.tasks["check"]()
     others = copies()
@@ -291,8 +291,7 @@ def install():
     for path in rest:
         path.unlink()
     extra = mod.tasks["extra_files"]() if "extra_files" in mod.tasks else {}
-    brief = re.sub(r"-[0-9a-f]{7,}|\.?\d{8}\.\d{4}", "", build)
-    path = config.data_dir() / "_".join(filter(None, [name, brief, "TMP.zip"]))
+    path = config.data_dir() / f"{name}_TMP.zip"
     write_zip(path, source_files(), old, extra, f"{name}_{build}")
     for path in others:
         put_away(path)

@@ -58,7 +58,7 @@ def _parts():
 # Builds a zip into dir
 def _bbbuilder(dir, name, args):
     build = f"{name}_{build_version()}"
-    name = re.sub(r"-[0-9a-f]{7,}|\.\d{8}\.\d{4}", "", build) + "_TMP"
+    name += "_TMP"
     exe, settings = BUILDER / "BBBuilder.exe", BUILDER / "tools/config.json"
     if not exe.exists():
         sys.exit("No BBBuilder.exe, install Adam's modkit by INSTALL.md")
