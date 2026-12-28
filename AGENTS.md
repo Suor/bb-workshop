@@ -16,15 +16,18 @@ rule there when they ask to remember one.
 
 ## The way of mod dev
 
-1. Tales first, then code.
-2. A tool (bbtales, rosetta, stdlib, ...) lacking something we need: add it there.
-3. A tool with a bug: fix it.
-4. Work that belongs to another mod is done in that mod.
-5. What is seen on the screen: look at it in the game yourself, each state of it (empty, long, every
+1. Tales first, then code. A bug is reproduced with our mod alone, then with the player's mods in
+   their versions. Can't repeat what a player saw: your setup differs, find how.
+2. See how vanilla and our other mods do it, in code and in looks, and do the same.
+3. A tool (bbtales, rosetta, stdlib, ...) lacking something we need: add it there.
+4. A tool with a bug: fix it.
+5. Work that belongs to another mod is done in that mod.
+6. What is seen on the screen: look at it in the game yourself, each state of it (empty, long, every
    language).
-6. Think of the consequences: campaigns already going, the mod added to or removed from one, other
+7. Think of the consequences: campaigns already going, the mod added to or removed from one, other
    mods changing the same. Saves are tested by `// stages:`, see the example in `bbtales/README.md`.
-7. Tales run in the original game (`--env game`) before a release, not before each commit.
+8. Tales run in the original game (`--env game`) before a release, not before each commit.
+9. "Not checked" in a report is work not done: check it, then report.
 
 ## Commands
 
