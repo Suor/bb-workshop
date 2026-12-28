@@ -26,9 +26,10 @@ rule there when they ask to remember one.
    language).
 7. Think of the consequences: campaigns already going, the mod added to or removed from one, other
    mods changing the same. Saves are tested by `// stages:`, see the example in `bbtales/README.md`.
-8. Before each commit: `bb.py check` and the mod's smoke tale both in the engine and in the original
-   game (`--env game`), one may load what breaks in the other. All the tales run in the original
-   before a release.
+8. Before you stop, committing or not, and before each commit: `bb.py check` of every mod you
+   changed and its smoke tale both in the engine and in the original game (`--env game`), one may
+   load what breaks in the other. Never leave a mod broken: the user installs what is in the tree.
+   All the tales run in the original before a release.
 9. "Not checked" in a report is work not done: check it, then report.
 
 ## Commands
