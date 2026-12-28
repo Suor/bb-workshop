@@ -9,6 +9,7 @@ import time
 import zipfile
 import zlib
 from concurrent.futures import ThreadPoolExecutor
+from functools import cache
 from pathlib import Path
 
 import config
@@ -76,14 +77,20 @@ def preloads(names):
     return {n for n in names if n.startswith("scripts/!mods_preload/") and n.endswith(".nut")}
 
 
+# Installing all the mods asks this of every zip for each mod
+@cache
+def zip_preloads(path, mtime):
+    with zipfile.ZipFile(path) as z:
+        return preloads(z.namelist())
+
+
 # Other zips of the mod in the game's data dir, both would load
 def copies():
     own = preloads(source_files())
     found = []
     for path in sorted(set(config.data_dir().glob("*.zip")) - set(installed(mod.zip_name()))):
-        with zipfile.ZipFile(path) as z:
-            if not own.isdisjoint(z.namelist()):
-                found.append(path)
+        if not own.isdisjoint(zip_preloads(path, path.stat().st_mtime)):
+            found.append(path)
     return found
 
 
@@ -161,6 +168,11 @@ def rosetta(translation, *sources):
 
 # What goes into the zip: git's files and the generated i_*, the rest is junk
 def source_files():
+    gone = git("ls-files", "-z", "--deleted", "--", *mod.SOURCES).split("\0")[:-1] \
+        if has_repo() else []
+    if gone and not os.environ.get("FORCE"):
+        sys.exit("\n".join(["Committed files are missing, restore or `git rm` them, "
+                            "FORCE=1 to go on:", *gone]))
     files = set()
     for d in mod.SOURCES:
         path = mod.DIR / d
