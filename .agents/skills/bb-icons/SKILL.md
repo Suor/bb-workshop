@@ -46,6 +46,8 @@ codex exec --sandbox workspace-write "$(cat prompt.txt)" -i ref1.png ref2.png
 # iterate on the same gen:  codex exec resume --last --sandbox workspace-write "$(cat fix.txt)" -i ...
 ```
 
+Run it from inside a git repo, it refuses to start elsewhere.
+
 Prompt rules that worked (see `references/codex_prompts.md` for full templates):
 - Tell it to **SAVE a PNG to an absolute path** and print/report nothing else; "Do not modify any
   other files."
@@ -58,8 +60,8 @@ Prompt rules that worked (see `references/codex_prompts.md` for full templates):
 - Bold, readable silhouette at tiny size; muted/desaturated earthy oil-paint palette, warm rim light.
 - To **cut a subject out** of an existing icon, ask for the subject ONLY on `#00d000` (or fully
   transparent), preserving original pixels/position, eroding ~1px to kill the antialiased fringe.
-- **Reuse the good base.** When redoing an icon, feed codex the *same* good generation and only fix
-  the frame/background/sharpness — don't regenerate from scratch and get something wildly different.
+- **Reuse a drawing only to fix what is around it**: frame, background, sharpness. The subject
+  itself is off: a new prompt from scratch, the old picture not attached.
 
 ## Stage 2 — composite
 
@@ -130,6 +132,8 @@ may differ where a subject deliberately crosses the rim (`over` mode). In `clip`
   is a setting that attaches to the *next* image read, so `\( img -resize X -label 'L' \)` captions the
   WRONG tile (off by one) — you then collect feedback against the wrong picture. `cmp_sheet.sh` uses
   `-set label` (captions the image already in memory) so tiles and labels always align.
+- **Judge art at its size in the game**, on a screenshot beside vanilla's: an enlarged sheet hides
+  what doesn't read or gets covered.
 - **Never redraw the rim/frame.** Compose onto the real game blank. Codex-drawn rims are too thin;
   hand-drawn discs leave grey junk around the circle and a border that doesn't match vanilla.
 - **Never overwrite an existing/vetted icon** with something unvetted. Write to a new name or to a
