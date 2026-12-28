@@ -24,6 +24,7 @@
 #        HALO=0|1 (default 1) extra soft halo hugging the subject silhouette, ON TOP of the disc glow;
 #               HALOC=colour (default #b9a06a), HALOR=blur sigma (default 4), HALOA=peak opacity %% (40),
 #        USM/SHP/SAT/CON = sharpen/colour knobs (see the skill's "Sharpness" notes).
+#        REF/DYE/OUTLINE = finish.py knobs, off by default
 set -euo pipefail
 D="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IN="${1:?subject png}"; OUT="${2:?out base}"
@@ -55,6 +56,7 @@ magick "$IN" -alpha set -fuzz "$FUZZ" -fill none \
 magick "$tmp/k.png" -fuzz "$FUZZ" -transparent '#00d000' -trim +repage "$tmp/subj_full.png"
 sz=$(( SIZE * HEAD / 100 ))
 magick "$tmp/subj_full.png" -resize "${sz}x${sz}" -unsharp "$USM" -sharpen "$SHP" "${CADJ[@]}" "$tmp/ss.png"
+[[ -z "${REF:-}${DYE:-}${OUTLINE:-}" ]] || "$D/scripts/finish.py" "$tmp/ss.png"
 magick -size "${SIZE}x${SIZE}" xc:none "$tmp/ss.png" -gravity center -geometry "+${XOFF}+${YOFF}" \
   -compose over -composite "$tmp/subj_pos.png"
 

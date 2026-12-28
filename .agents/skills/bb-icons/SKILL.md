@@ -99,6 +99,17 @@ The strong, crisp preset ("s3") used for most subjects is:
 USM=1.5x1.2+1.6+0 SHP=0x0.8
 ```
 
+Extra tricks, off by default, env vars of all the `compose_*.sh` too:
+- `REF=vanilla.png` stretches the lightness to the range of a vanilla crop (without its frame);
+- `DYE=1` takes the crop's colours too, by lightness: for one of a single material;
+- `OUTLINE=1` adds a dark 1 px outline and a soft shadow down-right.
+
+A sprite needs no frame: `finish.py` alone cuts the art off the green, shrinks and sharpens it, and
+takes the same vars:
+```bash
+BOX=30x26 SHARPEN=120 REF=vanilla.png DYE=1 OUTLINE=1 "$S/finish.py" art.png sprite.png
+```
+
 ## Stage 3 — verify, then look yourself
 
 **Look at the result before showing the user or installing.** Build a preview and open it:
@@ -178,6 +189,7 @@ may differ where a subject deliberately crosses the rim (`over` mode). In `clip`
 
 ## Files
 - `scripts/` — the pipeline (compose_*, reframe, preview, check_*, median_frame).
+- `scripts/finish.py` — `REF`/`DYE`/`OUTLINE` for the composers, a sprite's whole finish by itself.
 - `scripts/cmp_sheet.sh` — labelled comparison sheet (alignment-safe; use instead of raw `montage -label`).
 - `scripts/sample_color.sh` — sample colours from a reference (palette or exact pixels) to match by number.
 - `assets/` — canonical game frames: perk/trait/active blanks (from AC) + the vanilla background

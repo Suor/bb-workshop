@@ -112,6 +112,8 @@ the canonical, runnable reference). Read it alongside this skill.
   and the geometry block copied from the source's unpacked metadata.
 - For a sprite of your own: the Y axis points **up**, the image's top row is at `bottom`, its last
   one at `top`, `bottom - top` is its height. `width`/`height` don't move it.
+- Codex's art is made a sprite by `../bb-icons/scripts/finish.py`: cut off the green, shrunk, given
+  vanilla's lightness and colours, an outline.
 
 ### Conventions for actor-look sprites
 

@@ -24,6 +24,7 @@
 #               e.g. GLOW_COLOR='#3a6cc0' GLOW_POWER=1.3 for a brighter blue than the mastery preset.
 #        DISCR = disc interior radius (default 23)
 #        USM/SHP/SAT/CON = sharpen/colour knobs
+#        REF/DYE/OUTLINE = finish.py knobs, off by default
 set -euo pipefail
 D="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IN="${1:?subject art}"; OUT="${2:?out base}"
@@ -70,6 +71,7 @@ magick "$IN" -alpha set -fuzz "$FUZZ" -fill none \
 magick "$tmp/k.png" -fuzz "$FUZZ" -transparent '#00d000' -trim +repage "$tmp/t.png"
 sz=$(( SIZE * SUBJ / 100 ))
 magick "$tmp/t.png" -resize "${sz}x${sz}" -unsharp "$USM" -sharpen "$SHP" "${CADJ[@]}" "$tmp/subj_s.png"
+[[ -z "${REF:-}${DYE:-}${OUTLINE:-}" ]] || "$D/scripts/finish.py" "$tmp/subj_s.png"
 magick -size "${SIZE}x${SIZE}" xc:none "$tmp/subj_s.png" \
   -gravity center -geometry "+0+${YOFF}" -compose over -composite \
   "$tmp/disc_mask.png" -compose dstin -composite "$tmp/subj.png"

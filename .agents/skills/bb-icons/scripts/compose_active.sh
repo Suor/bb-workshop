@@ -18,6 +18,7 @@
 #        BORDER = metal-border width in px (default 3 = the frame's border); art fits inside it
 #        YOFF   = vertical offset px, + = down (default 0)
 #        USM/SHP/SAT/CON = sharpen/colour knobs
+#        REF/DYE/OUTLINE = finish.py knobs, off by default
 set -euo pipefail
 D="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IN="${1:?framed art}"; OUT="${2:?out base}"
@@ -60,6 +61,7 @@ else
   magick "$tmp/crop.png" -resize "${inner}x${inner}^" -gravity center -extent "${inner}x${inner}" \
     -unsharp "$USM" -sharpen "$SHP" "${CADJ[@]}" "$tmp/fill.png"
 fi
+[[ -z "${REF:-}${DYE:-}${OUTLINE:-}" ]] || "$D/scripts/finish.py" "$tmp/fill.png"
 magick -size "${SIZE}x${SIZE}" xc:none "$tmp/fill.png" \
   -gravity center -geometry "+0+${YOFF}" -compose over -composite "$tmp/art.png"
 

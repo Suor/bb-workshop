@@ -12,6 +12,7 @@
 #        OVR  = overlay size %% of icon (default = BODY), OX/OY = overlay offset px
 #        DISCR= disc radius for the body clip (default 24), OVER = extra radius for overlay (default 3)
 #        USM/SHP/SAT/CON = sharpen/colour knobs
+#        REF/DYE/OUTLINE = finish.py knobs, off by default
 set -euo pipefail
 D="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BODY_IN="${1:?body art}"; OVR_IN="${2:?overlay cut}"; OUT="${3:?out base}"
@@ -31,6 +32,7 @@ mkdir -p "$(dirname "$OUT")"; tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 # body: scale + sharpen, offset, clip to disc circle (radius DISCR).
 bsz=$(( SIZE * BODY / 100 ))
 magick "$BODY_IN" -resize "${bsz}x${bsz}" -unsharp "$USM" -sharpen "$SHP" "${CADJ[@]}" "$tmp/bs.png"
+[[ -z "${REF:-}${DYE:-}${OUTLINE:-}" ]] || "$D/scripts/finish.py" "$tmp/bs.png"
 magick -size "${SIZE}x${SIZE}" xc:none "$tmp/bs.png" -gravity center -geometry "+${BX}+${BY}" -compose over -composite "$tmp/bpos.png"
 magick "$tmp/bpos.png" \( -size "${SIZE}x${SIZE}" xc:none -fill white -draw "circle $C,$C $C,$RP" \) \
   -alpha set -compose dstin -composite "$tmp/body.png"
@@ -38,6 +40,7 @@ magick "$tmp/bpos.png" \( -size "${SIZE}x${SIZE}" xc:none -fill white -draw "cir
 # overlay: scale + sharpen, offset, clip to slightly-wider circle (tips over rim, no corner stray).
 osz=$(( SIZE * OVR / 100 ))
 magick "$OVR_IN" -resize "${osz}x${osz}" -unsharp "$USM" -sharpen "$SHP" "${CADJ[@]}" "$tmp/os.png"
+[[ -z "${REF:-}${DYE:-}${OUTLINE:-}" ]] || "$D/scripts/finish.py" "$tmp/os.png"
 magick -size "${SIZE}x${SIZE}" xc:none "$tmp/os.png" -gravity center -geometry "+${OX}+${OY}" -compose over -composite "$tmp/opos.png"
 magick "$tmp/opos.png" \( -size "${SIZE}x${SIZE}" xc:none -fill white -draw "circle $C,$C $C,$ORP" \) \
   -alpha set -compose dstin -composite "$tmp/ovr.png"
