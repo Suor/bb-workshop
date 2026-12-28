@@ -110,6 +110,8 @@ the canonical, runnable reference). Read it alongside this skill.
 - `version="17" b1="2" b5="0"` — brush-format constants; copy as-is.
 - per `<sprite>`: `id` (runtime key, **rename when vendoring**), `img` (PNG filename in the input dir),
   and the geometry block copied from the source's unpacked metadata.
+- For a sprite of your own: the Y axis points **up**, the image's top row is at `bottom`, its last
+  one at `top`, `bottom - top` is its height. `width`/`height` don't move it.
 
 ### Conventions for actor-look sprites
 
