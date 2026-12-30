@@ -182,6 +182,9 @@ Tales have no README: what's worth knowing about a tale goes in its header comme
 `tales/BUGS.md` is kept by agents alone: when stale, update it as part of the work, never report it
 to the user as an issue.
 
+To balance new content or measure the AI simulate battles, don't reason: `docs/simulations.md`, read
+it before you make men or run a series.
+
 Unit tests, `test.nut`, use a standalone Squirrel interpreter (no game engine). The pattern:
 
 ```squirrel
