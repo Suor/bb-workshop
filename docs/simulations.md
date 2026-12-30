@@ -33,6 +33,8 @@ row and the mistakes after.
   battles, where men are tired by turns 3-5, as in a real game.
 - The baseline wins about half: at 10% or 90% nothing shows. Take enemies' strength between two
   measured ones, each party by itself: +15-25% of resources may turn 90% into 10%.
+- The strength of a party is rolled too, Reforged takes 80-100% of the resources given. Roll it for
+  each fight by itself, or all the fights of a seed are easy or hard at once.
 - Vanilla and an overhaul are measured and reported apart.
 
 ## The comparison
@@ -62,6 +64,8 @@ row and the mistakes after.
 
 - Every difference comes with its 95% interval; one within it is "no difference seen". About 280
   battles a setup give ±6% of wins, paired 430 give ±4%.
+- Count wins by seed too: when they jump, battles of a seed aren't independent and the interval is
+  too narrow.
 - With many comparisons one or two pass the interval by chance: check a surprise on new seeds.
 - Name setups by what they do and check the names against the code before reporting.
 - Battles hung, timed out or with script errors are counted and explained.
