@@ -64,8 +64,8 @@ row and the mistakes after.
 
 - Every difference comes with its 95% interval; one within it is "no difference seen". About 280
   battles a setup give ±6% of wins, paired 430 give ±4%.
-- Count wins by seed too: when they jump, battles of a seed aren't independent and the interval is
-  too narrow.
+- When wins jump from seed to seed, count the interval by seeds too: their battles may depend on
+  each other.
 - With many comparisons one or two pass the interval by chance: check a surprise on new seeds.
 - Name setups by what they do and check the names against the code before reporting.
 - Battles hung, timed out or with script errors are counted and explained.
