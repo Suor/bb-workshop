@@ -38,7 +38,6 @@ def load(cwd):
     vars(mod).update(own)
     if {"SOURCES", "EXCLUDE"} <= mod.declared | set(own):
         sys.exit(f"{mod.DIR} declares both SOURCES and EXCLUDE, leave one")
-    mod.SOURCES = [d for d in mod.SOURCES if d not in mod.EXCLUDE]
 
 
 def has_args(name):

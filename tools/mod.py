@@ -11,12 +11,11 @@ tasks = {}  # all tasks, redefined ones as redefined: tasks["check"]() is the mo
 
 
 def set_dir(dir):
-    global DIR, MOD_NAME, TAG_NAME, SOURCES, EXCLUDE, INCLUDES, ZIP_PREFIX, WITH_IGNORED, declared
+    global DIR, MOD_NAME, TAG_NAME, EXCLUDE, INCLUDES, ZIP_PREFIX, WITH_IGNORED, declared
     DIR, declared = dir, set()
     is_mod = (dir / "scripts/!mods_preload").is_dir()
     MOD_NAME = dir.name.removeprefix("mod_") if is_mod else ""
-    SOURCES = sorted(d.name for d in dir.iterdir() if d.is_dir() and d.name[0] not in "._"
-                     and d.name not in NOT_SOURCES) if is_mod else []
+    globals().pop("SOURCES", None)
     TAG_NAME, EXCLUDE, INCLUDES, ZIP_PREFIX, WITH_IGNORED = "", [], [], "mod_", False
     makefile = dir / "Makefile"
     text = makefile.read_text(encoding="utf-8") if makefile.exists() else ""
@@ -25,6 +24,16 @@ def set_dir(dir):
             declared.add(name)
             value = re.sub(r"\$\(wildcard ([^)]*)\)", r"\1", value).strip().strip("\"'")
             globals()[name] = value.split() if name in ("SOURCES", "EXCLUDE", "INCLUDES") else value
+
+
+# SOURCES not declared: listed anew each time, copying INCLUDES may add a dir
+def __getattr__(name):
+    if name != "SOURCES":
+        raise AttributeError(name)
+    if not (DIR / "scripts/!mods_preload").is_dir():
+        return []
+    return sorted(d.name for d in DIR.iterdir() if d.is_dir() and d.name[0] not in "._"
+                  and d.name not in NOT_SOURCES and d.name not in EXCLUDE)
 
 
 def zip_name():
