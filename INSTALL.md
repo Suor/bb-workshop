@@ -47,6 +47,7 @@ instead.
 - **Drawing icons**, if the user will: Codex, ImageMagick, `numpy` and `pillow` for Python.
 - **The modkit** is Windows programs: `bbsq.exe` and `nutcracker.exe` decompile the game's scripts,
   `bbrusher.exe` packs sprites. In Linux and macOS they need `wine`.
+  Unpacking the game may take 10 minutes or more there, silently: it's not stuck.
 - **The game** is found through Steam or GOG. When it isn't, put `DATA_DIR=<its data dir>` into
   `.env`, all the settings are in `.env.sample`.
 - **squirrel**, a standalone interpreter, 3.x: from the system's packages or built from
