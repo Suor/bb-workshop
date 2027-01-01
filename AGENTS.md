@@ -14,6 +14,16 @@ Something needed is not in the map: it isn't installed, `INSTALL.md` tells how. 
 or moving something update `MAP.md`. It is yours to write, `AGENTS.local.md` is the user's: add a
 rule there when they ask to remember one.
 
+## Docs
+
+Read the one for your task before you start:
+
+- `docs/simulations.md`: balance new content or measure the AI, by simulating battles, not by
+  reasoning.
+- `docs/tasks.md`: change a mod's name, tags or dirs to zip, add its own checks and commands.
+- `live_console/LIVE.md`: look into a running game, patch it live.
+- `bbtales/AGENTS.md`, `bbtales/README.md`: write and run tales.
+
 ## The way of mod dev
 
 1. Tales first, then code. A bug is reproduced with our mod alone, then with the player's mods in
@@ -51,8 +61,7 @@ after the task: `python3 bb.py check mods/my_mod`. Without it the current dir is
   compiles them back.
 - `brush` unpacks and packs sprite sheets.
 
-A mod needs no setup for these. To change its name, tags or dirs to zip, or to add its own checks
-and commands, see `docs/tasks.md`.
+A mod needs no setup for these.
 
 ### Debugging
 
@@ -183,9 +192,6 @@ code` runs on its Squirrel 3.0.4, `--env game` is the original game under Proton
 Tales have no README: what's worth knowing about a tale goes in its header comment. A mod's
 `tales/BUGS.md` is kept by agents alone: when stale, update it as part of the work, never report it
 to the user as an issue.
-
-To balance new content or measure the AI simulate battles, don't reason: `docs/simulations.md`, read
-it before you make men or run a series.
 
 Unit tests, `test.nut`, use a standalone Squirrel interpreter (no game engine). The pattern:
 
