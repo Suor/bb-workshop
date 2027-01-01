@@ -225,7 +225,9 @@ def check_compile():
         return subprocess.run([*cmd, "-o", out, "-c", path], cwd=mod.DIR, env=env,
                               capture_output=True, text=True, errors="replace")
 
-    paths = sorted(p for p in mod.DIR.rglob("*.nut") if ".git" not in p.parts)
+    # Dirs named with _ aren't the mod's, generated ones may lie there by thousands
+    paths = sorted(p for p in mod.DIR.rglob("*.nut")
+                   if not any(d[0] in "._" for d in p.relative_to(mod.DIR).parts[:-1]))
     with ThreadPoolExecutor(WORKERS) as pool:
         bad = [p for p in pool.map(compile, paths) if p.returncode]
     for p in bad:
