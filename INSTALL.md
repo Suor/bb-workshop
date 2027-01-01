@@ -109,7 +109,7 @@ Claude Code looks for skills up to the git root only. For each mod with its own 
 
 1. `python3 bb.py unpack --dry-run`: 0 new or changed.
 2. `python3 ../../bb.py check` in one of the mods.
-3. `python3 bbtales/bbtales.py smoke` is green. The first run builds the engine, it takes a while.
+3. `python3 bbtales/bbtales.py smoke` is green. The first run downloads the engine, about 120 MB.
 4. A new session of each agent, in the root and in `mods/<name>/`, asked to name something from
    `MAP.md` without reading files, does.
 
