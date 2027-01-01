@@ -87,6 +87,7 @@ python3 bb.py queue short python3 bbtales/bbtales.py my_tales/tale_x.nut
 ```
 
 - `SLOTS` becomes the number taken. They are held till the command ends, however it does.
-- Ask for a range, not an exact number: one waiting for 12 holds all behind him back while 10 idle.
+- Ask for a range from 2, `2-6`: one waiting for exactly 6 holds all behind him back while 5 idle.
+  An exact number is only for measuring speed.
 - A command of many steps takes its threads once, not anew for each step.
 - Battles started past the queue are counted too, but it can't make them wait: start all by it.

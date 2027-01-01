@@ -3,7 +3,8 @@
 
     bb.py queue 4-12 COMMAND...     waits in a queue, first come first served, and takes what is
                                     free then, 4 threads at least, 12 at most
-    bb.py queue N COMMAND...        the same for exactly N: all wait behind it till N are free
+    bb.py queue N COMMAND...        the same for exactly N: all wait behind it till N are free, so
+                                    only for measuring speed, anything else asks for 2-N
     bb.py queue short COMMAND...    a try on one thread, stopped after 2 minutes: 2 threads are kept
                                     for these on a machine of 11 and more, a queue of their own
     bb.py queue first N COMMAND...  ahead of the queue, takes threads as they get free
