@@ -1,8 +1,16 @@
 # Battle Brothers modding workshop
 
 A folder to make Battle Brothers mods in with an AI agent: Claude Code, Codex, Antigravity or
-another one. The agent sets it up itself: unpacks the game's scripts, gets the libraries, the tests
-runner and instructions, then knows where everything is and how mods are made.
+another one. The agent sets it up itself, you get:
+
+- the basics: modkit, unpacked game scripts, common libraries
+- [bbtales](https://github.com/Suor/bbtales) and an engine, with instructions on how to repro bugs
+  or develop and confirm mods automatically and fast
+- common tricks and pitfalls
+- some skills, i.e. making graphics in BB style
+- more instructions: translating mods, handling 3rdparty mod bugs
+- ready to use hooks for Claude, Codex and Antigravity, the rest will need to set up themselves,
+  but they usually do NP
 
 ## Start
 
