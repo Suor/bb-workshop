@@ -88,6 +88,9 @@ def main():
     for fd in free[:want]:
         os.set_inheritable(fd, True)
     os.close(turn)
+    # bbtales closes them as its last launches play, the next in the queue takes the threads
+    os.environ["AP_SLOT_FDS"] = ",".join(
+        f"{fd}={os.path.realpath(f'/proc/self/fd/{fd}')}" for fd in free[:want])
     os.environ[MARK] = str(want)
     command = [str(want) if c == "SLOTS" else c for c in command]
     os.execvp(command[0], command)
