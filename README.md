@@ -28,8 +28,8 @@ Then just ask, in this folder or in your mod's one:
 
 ```
 Make a mod: bandits drop twice as much gold
-The game crashed, find out why
-The ... mod breaks with Reforged, fix it
+The game crashed, fix and live patch
+The ... mod breaks with Reforged
 ```
 
 ## What's inside

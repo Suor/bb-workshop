@@ -146,6 +146,8 @@ mod.hook("scripts/path/to/class", function(q) {
   lost. State that must not outlive an error is bound to the frame (`::Time.getFrame()`), as vanilla
   does.
 
+When a mod doesn't depend on stdlib yet but does depend on MSU use its helper functions. When none may just copy-paste smaller things.
+
 ### Compatibility
 
 A fix or change must keep working with the older game, Legends and Reforged versions the mod

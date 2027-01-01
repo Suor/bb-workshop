@@ -1,7 +1,6 @@
 # Setting up the workshop
 
-This is for the agent. Do what the user asked for, ask only what you can't find out yourself. Tell
-them before downloading anything big.
+This is for the agent. Do what the user asked for, ask only what you can't find out yourself.
 
 ## 1. The folder
 
