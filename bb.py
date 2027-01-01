@@ -62,7 +62,8 @@ def main(name=None, *args):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if "-d" in args:
+    # The queued command may have a -d of its own
+    if "-d" in args and args[0] != "queue":
         i = args.index("-d")
         if not args[i + 1:] or not os.path.isdir(args[i + 1]):
             sys.exit("bb.py TASK -d DIR: no such dir")

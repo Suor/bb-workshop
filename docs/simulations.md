@@ -76,3 +76,17 @@ row and the mistakes after.
 
 Before a long one run a few battles by hand, look at the men and at the counts, check that the
 baseline wins about half. Results are saved by blocks, so a run can be stopped and continued.
+
+Several agents on a machine share its threads by a queue, first come first served:
+
+```bash
+# Takes what is free, 4 to 12
+python3 bb.py queue 4-12 python3 bbtales/bbtales.py -j SLOTS my_tales/
+# A try, 2 minutes at most
+python3 bb.py queue short python3 bbtales/bbtales.py my_tales/tale_x.nut
+```
+
+- `SLOTS` becomes the number taken. They are held till the command ends, however it does.
+- Ask for a range, not an exact number: one waiting for 12 holds all behind him back while 10 idle.
+- A command of many steps takes its threads once, not anew for each step.
+- Battles started past the queue are counted too, but it can't make them wait: start all by it.

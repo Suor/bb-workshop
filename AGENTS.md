@@ -60,6 +60,9 @@ after the task: `python3 bb.py check mods/my_mod`. Without it the current dir is
 - `unpack` extracts and decompiles the game's scripts, or a mod with `.cnut` files. `pack_cnut`
   compiles them back.
 - `brush` unpacks and packs sprite sheets.
+- `queue` runs a command on threads shared by all the agents here, 2 are left for the user:
+  `bb.py queue 4-12 bbtales/bbtales.py -j SLOTS ...`. Start by it all that takes more than a thread
+  or a minute, see "The run" in `docs/simulations.md`. Linux and macOS.
 
 A mod needs no setup for these.
 
