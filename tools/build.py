@@ -16,7 +16,8 @@ import config
 import mod
 
 WINE_QUIET = {"WINEDEBUG": "-all"}
-WORKERS = max(1, (os.cpu_count() or 1) - 2)
+# AP_SLOTS: how many threads the queue has given
+WORKERS = int(os.environ.get("AP_SLOTS") or max(1, (os.cpu_count() or 1) - 2))
 
 
 # Helpers, without a docstring: `bb.py` lists only the tasks that have one
