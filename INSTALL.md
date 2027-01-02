@@ -51,8 +51,8 @@ instead.
   `.env`, all the settings are in `.env.sample`.
 - **squirrel**, a standalone interpreter, 3.x: from the system's packages or built from
   [its sources][squirrel]. In Windows it may be left out, the modkit's `sq.exe` is used then.
-- **bbtales** by its README, "Setup". It hasn't been tried in Windows or macOS yet: if it can't be
-  made to work there, tell the user and check mods by `bb.py check` and in the game.
+- **bbtales** by its README, "Setup". It hasn't been tried in macOS yet: if it can't be made to work
+  there, tell the user and check mods by `bb.py check` and in the game.
   A translation installed into the game breaks tales: leave its `data_*.dat` out in
   `bbtales/bbtales.toml`, see "Languages" in the README.
 - **A translation of the game itself**, for translators: get the one for their language and refer to
